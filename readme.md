@@ -1,0 +1,2 @@
+TX = GPIO2 (A2)
+RX = GPIO4 (B3)
