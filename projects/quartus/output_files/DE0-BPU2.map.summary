@@ -1,12 +1,12 @@
-Analysis & Synthesis Status : Successful - Wed Aug  5 20:57:14 2026
+Analysis & Synthesis Status : Successful - Thu Aug  6 22:57:32 2026
 Quartus Prime Version : 21.1.0 Build 842 10/21/2021 SJ Lite Edition
 Revision Name : DE0-BPU2
 Top-level Entity Name : toplevel
 Family : Cyclone IV E
-Total logic elements : 6,052
-    Total combinational functions : 4,700
-    Dedicated logic registers : 2,681
-Total registers : 2681
+Total logic elements : 6,169
+    Total combinational functions : 5,841
+    Dedicated logic registers : 2,741
+Total registers : 2741
 Total pins : 4
 Total virtual pins : 0
 Total memory bits : 18,432

@@ -16,10 +16,13 @@ module soc_tb (
     reg i_clk_en = 0;
     always_ff @(posedge i_clk) begin
         i_clk_en <= clk_en;
+        cycle <= cycle + 1;
     end
 
     wire i_rx = 1;
     wire o_tx;
+
+    int cycle = 0;
 
     initial begin
         $write("%c[2J%c[H", 8'h1B, 8'h1B); // ESC[2J ESC[H : clear screen, home cursor

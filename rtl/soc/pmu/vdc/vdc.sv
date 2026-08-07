@@ -207,7 +207,9 @@ module vdc #(
     reg [31:0][31:0] vram;
 
     always_ff @(posedge i_clk) begin
-        if(i_clk_en && vram_write) begin
+        if(i_sync_rst) begin
+            vram <= '{default:0};
+        end else if(i_clk_en && vram_write) begin
             vram <= vram_buffer;
         end
     end
@@ -221,14 +223,14 @@ module vdc #(
 
     always_ff @(posedge i_clk) begin
         if(i_sync_rst) begin
-            char_buffer <= '{default:" "};
+            char_buffer <= '{default:"_"};
         end else if(i_clk_en) begin
             if(char_buffer_rst) begin
-                char_buffer <= '{default:" "};
+                char_buffer <= '{default:"_"};
                 char_buffer_ptr <= 0;
             end else if(char_buffer_write) begin
                 char_buffer[char_buffer_ptr] <= bpu2char_ascii_lut_pckg::lut[wdata_buffer[4:0]];
-                char_buffer_ptr <= char_buffer_ptr + 1;
+                char_buffer_ptr <= (char_buffer_ptr == 9) ? 0 : (char_buffer_ptr + 1);
             end
         end
     end
@@ -248,15 +250,32 @@ module vdc #(
 
     //Number display
 
-    wire [7:0] bcd_lut_idx = (wdata_buffer[7] && signed_mode) ? -wdata_buffer : wdata_buffer;
+    wire [7:0] bcd_lut_idx = (num_disp_val[7] && signed_mode) ? -num_disp_val : num_disp_val;
     wire [11:0] bcd_num_disp_input = bcd_lut_pckg::BCD_LUT[bcd_lut_idx];
 
     logic num_disp_num_write;
     logic num_disp_num_rst;
     logic num_disp_sign_write;
     logic num_disp_new_sign_mode;
+    reg [7:0] num_disp_val;
     reg [7:0] num_display [3:0];
     reg signed_mode;
+
+
+    always_ff @(posedge i_clk) begin
+        if(i_sync_rst) begin
+            num_disp_val <= 0;
+        end else if(i_clk_en) begin
+            if(num_disp_num_rst) begin
+                num_disp_val <= 0;
+            end else if(num_disp_num_write) begin
+                num_disp_val <= wdata_buffer;
+            end
+            if(num_disp_sign_write) begin
+                signed_mode <= num_disp_new_sign_mode;
+            end
+        end
+    end
 
     always_ff @(posedge i_clk) begin
         if(i_sync_rst) begin
@@ -264,13 +283,11 @@ module vdc #(
         end else if(i_clk_en) begin
             if(num_disp_num_rst) begin
                 num_display <= '{"0", "0", "0", " "};
-            end else if(num_disp_num_write) begin
+            end else begin
+                num_display[0] <= num_disp_val[7] ? "-" : "+";
                 num_display[1] <= {4'h3, bcd_num_disp_input[11:8]};
                 num_display[2] <= {4'h3, bcd_num_disp_input[7:4]};
                 num_display[3] <= {4'h3, bcd_num_disp_input[3:0]};
-            end else if(num_disp_sign_write) begin
-                signed_mode <= num_disp_new_sign_mode;
-                num_display[0] <= num_disp_new_sign_mode ? "-" : " ";
             end
         end
     end

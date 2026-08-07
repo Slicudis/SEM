@@ -10,6 +10,7 @@ module pmu #(
     //MMIO interface
 
     input  wire       i_req,
+    input  wire       i_rw,
     input  wire [3:0] i_opcode,
     input  wire [7:0] i_wdata,
 
@@ -47,6 +48,8 @@ module pmu #(
     wire       uart_trans_send_req;
     wire [7:0] uart_trans_send_data;
 
+    wire vdc_req = i_req && (i_opcode != 4'hf) && (i_rw ^^ (i_opcode == 4'h4));
+
     vdc #(
         .DEBUG_MODE(DEBUG_MODE)
     ) vdc_instance (
@@ -54,7 +57,7 @@ module pmu #(
         .i_clk_en         (i_clk_en),
         .i_sync_rst       (i_sync_rst),
         .o_busy           (o_busy),
-        .i_req            (i_req && (i_opcode != 4'hf)),
+        .i_req            (vdc_req),
         .i_opcode         (i_opcode),
         .i_wdata          (i_wdata),
         .o_pixel_data     (pixel_data),
@@ -76,14 +79,31 @@ module pmu #(
         .o_uart_tx   (o_uart_tx)
     );
 
-    reg req_tgt;
+    reg [1:0] req_tgt;
 
     always_ff @(posedge i_clk) begin
         if(i_clk_en && i_req && !o_busy) begin
-            req_tgt <= (i_opcode == 4'hf);
+            req_tgt[0] <= (i_opcode == 4'hf);
+            req_tgt[1] <= (i_opcode == 4'h4);
         end
     end
 
-    assign o_data = req_tgt ? decoded_controller : {7'h0, pixel_data};
+    assign o_data = req_tgt[0] ? decoded_controller : {7'h0, pixel_data && req_tgt[1]};
+
+    logic debug_illegal_req;
+
+    always_comb begin
+        debug_illegal_req = 0;
+        if(i_req) begin
+            if(i_rw) begin
+                if(i_opcode == 4'h4) debug_illegal_req = 1;
+                if(i_opcode == 4'hf) debug_illegal_req = 1;
+            end else begin
+                debug_illegal_req = 1;
+                if(i_opcode == 4'h4) debug_illegal_req = 0;
+                if(i_opcode == 4'hf) debug_illegal_req = 0;
+            end
+        end
+    end
 
 endmodule : pmu

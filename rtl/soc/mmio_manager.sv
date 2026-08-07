@@ -11,9 +11,11 @@ module mmio_manager(
     output wire [7:0] o_data,
 
     output wire       o_pmu_req,
+    output wire       o_pmu_rw,
     output wire [3:0] o_pmu_opcode,
     output wire [7:0] o_pmu_wdata,
 
+    input  wire       i_pmu_busy,
     input  wire [7:0] i_pmu_data,
 
     output wire       o_rst_busy
@@ -29,7 +31,7 @@ module mmio_manager(
     reg [1:0] mmio_mux_sel;
 
     always_ff @(posedge i_clk) begin
-        if(i_clk_en) begin
+        if(i_clk_en && !i_pmu_busy) begin
             mmio_mux_sel <= uses_ram ? 2'b00 : (uses_rng ? 2'b01 : 2'b10);
         end
     end
@@ -109,7 +111,8 @@ module mmio_manager(
 
     //* === PERIFERALS MANAGEMENT UNIT INTERFACE ===
 
-    assign o_pmu_req = uses_pmu && i_req;
+    assign o_pmu_req = uses_pmu && i_req && i_clk_en;
+    assign o_pmu_rw = i_rw;
     assign o_pmu_opcode = i_addr[3:0];
     assign o_pmu_wdata = i_data;
 

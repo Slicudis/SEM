@@ -15,6 +15,7 @@ module soc #(
     wire [7:0] pmu_o_data;
 
     wire       pmu_i_req;
+    wire       pmu_i_rw;
     wire [3:0] pmu_i_opcode;
     wire [7:0] pmu_i_wdata;
 
@@ -27,6 +28,7 @@ module soc #(
         .i_clk_en   (i_clk_en),
         .i_sync_rst (i_sync_rst),
         .i_req      (pmu_i_req),
+        .i_rw       (pmu_i_rw),
         .i_opcode   (pmu_i_opcode),
         .i_wdata    (pmu_i_wdata),
         .o_busy     (pmu_o_busy),
@@ -53,8 +55,10 @@ module soc #(
         .i_data       (mem_i_data),
         .o_data       (mem_o_data),
         .o_pmu_req    (pmu_i_req),
+        .o_pmu_rw     (pmu_i_rw),
         .o_pmu_opcode (pmu_i_opcode),
         .o_pmu_wdata  (pmu_i_wdata),
+        .i_pmu_busy   (pmu_o_busy),
         .i_pmu_data   (pmu_o_data),
         .o_rst_busy   (mem_o_rst_busy)
     );

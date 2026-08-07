@@ -27,8 +27,9 @@ module toplevel (
 
     //* === RST button SETUP ===
 
-    reg rst_button_buffer1;
-    reg rst_button_buffer2;
+    reg rst_button_buffer1 = 0;
+    reg rst_button_buffer2 = 0;
+
 
     always_ff @(posedge clk) begin
         rst_button_buffer1 <= !i_rst_button_n;
@@ -38,7 +39,7 @@ module toplevel (
     //* === SOC SETUP ===
 
     soc #(
-        .BAUD_RATE (230400),
+        .BAUD_RATE (115200),
         .CLK_FREQ  (80000000)
     ) soc_instance (
         .i_clk      (clk),
