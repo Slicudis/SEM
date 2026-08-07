@@ -36,6 +36,7 @@ module pmu #(
         .i_clk                (i_clk),
         .i_clk_en             (i_clk_en),
         .i_sync_rst           (i_sync_rst),
+        .i_req                (i_req && req_tgt[0]),
         .o_decoded_controller (decoded_controller),
         .o_data_rdy_notif     (data_rdy_notif),
         .o_raw_byte           (raw_received_byte),

@@ -78,10 +78,7 @@ module mmio_manager(
 
     localparam RNG_SEED = 31;
 
-    reg [3:0] random_trigger_cntr;
     reg [7:0] rng_state;
-
-    wire random_trigger = random_trigger_cntr == rng_state[3:0];
 
     logic [7:0] rng_next_state;
     always_comb begin
@@ -94,18 +91,8 @@ module mmio_manager(
     always_ff @(posedge i_clk) begin
         if(i_sync_rst) begin
             rng_state <= RNG_SEED[7:0];
-        end else if(i_clk_en && i_req /*&& ((i_req && uses_rng) || random_trigger)*/) begin
+        end else if(i_clk_en) begin
             rng_state <= rng_next_state;
-        end
-    end
-
-    always_ff @(posedge i_clk) begin
-        if(i_clk_en) begin
-            if(((i_req && uses_rng) || random_trigger)) begin
-                random_trigger_cntr <= rng_state[3:0];
-            end else begin
-                random_trigger_cntr <= random_trigger_cntr + 1;
-            end
         end
     end
 

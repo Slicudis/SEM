@@ -1,5 +1,5 @@
 Analysis & Synthesis report for DE0-BPU2
-Thu Aug  6 22:57:32 2026
+Fri Aug  7 17:52:08 2026
 Quartus Prime Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
 
 
@@ -69,15 +69,15 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +------------------------------------+---------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Thu Aug  6 22:57:32 2026       ;
+; Analysis & Synthesis Status        ; Successful - Fri Aug  7 17:52:07 2026       ;
 ; Quartus Prime Version              ; 21.1.0 Build 842 10/21/2021 SJ Lite Edition ;
 ; Revision Name                      ; DE0-BPU2                                    ;
 ; Top-level Entity Name              ; toplevel                                    ;
 ; Family                             ; Cyclone IV E                                ;
-; Total logic elements               ; 6,169                                       ;
-;     Total combinational functions  ; 5,841                                       ;
-;     Dedicated logic registers      ; 2,741                                       ;
-; Total registers                    ; 2741                                        ;
+; Total logic elements               ; 6,133                                       ;
+;     Total combinational functions  ; 5,940                                       ;
+;     Dedicated logic registers      ; 2,721                                       ;
+; Total registers                    ; 2721                                        ;
 ; Total pins                         ; 4                                           ;
 ; Total virtual pins                 ; 0                                           ;
 ; Total memory bits                  ; 18,432                                      ;
@@ -242,20 +242,20 @@ https://fpgasoftware.intel.com/eula.
 +---------------------------------------------+--------------------------------------------------------------------------------------------+
 ; Resource                                    ; Usage                                                                                      ;
 +---------------------------------------------+--------------------------------------------------------------------------------------------+
-; Estimated Total logic elements              ; 6,169                                                                                      ;
+; Estimated Total logic elements              ; 6,133                                                                                      ;
 ;                                             ;                                                                                            ;
-; Total combinational functions               ; 5841                                                                                       ;
+; Total combinational functions               ; 5940                                                                                       ;
 ; Logic element usage by number of LUT inputs ;                                                                                            ;
-;     -- 4 input functions                    ; 4173                                                                                       ;
-;     -- 3 input functions                    ; 219                                                                                        ;
-;     -- <=2 input functions                  ; 1449                                                                                       ;
+;     -- 4 input functions                    ; 4177                                                                                       ;
+;     -- 3 input functions                    ; 213                                                                                        ;
+;     -- <=2 input functions                  ; 1550                                                                                       ;
 ;                                             ;                                                                                            ;
 ; Logic elements by mode                      ;                                                                                            ;
-;     -- normal mode                          ; 5682                                                                                       ;
-;     -- arithmetic mode                      ; 159                                                                                        ;
+;     -- normal mode                          ; 5798                                                                                       ;
+;     -- arithmetic mode                      ; 142                                                                                        ;
 ;                                             ;                                                                                            ;
-; Total registers                             ; 2741                                                                                       ;
-;     -- Dedicated logic registers            ; 2741                                                                                       ;
+; Total registers                             ; 2721                                                                                       ;
+;     -- Dedicated logic registers            ; 2721                                                                                       ;
 ;     -- I/O registers                        ; 0                                                                                          ;
 ;                                             ;                                                                                            ;
 ; I/O pins                                    ; 4                                                                                          ;
@@ -267,9 +267,9 @@ https://fpgasoftware.intel.com/eula.
 ;     -- PLLs                                 ; 1                                                                                          ;
 ;                                             ;                                                                                            ;
 ; Maximum fan-out node                        ; pll80mhz:pll_80mhz|altpll:altpll_component|pll80mhz_altpll:auto_generated|wire_pll1_clk[0] ;
-; Maximum fan-out                             ; 2800                                                                                       ;
-; Total fan-out                               ; 28829                                                                                      ;
-; Average fan-out                             ; 3.35                                                                                       ;
+; Maximum fan-out                             ; 2782                                                                                       ;
+; Total fan-out                               ; 28979                                                                                      ;
+; Average fan-out                             ; 3.33                                                                                       ;
 +---------------------------------------------+--------------------------------------------------------------------------------------------+
 
 
@@ -278,24 +278,24 @@ https://fpgasoftware.intel.com/eula.
 +-----------------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+-----------------------------------------------------------------------------------------------------------------------------+----------------------+--------------+
 ; Compilation Hierarchy Node                                ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                         ; Entity Name          ; Library Name ;
 +-----------------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+-----------------------------------------------------------------------------------------------------------------------------+----------------------+--------------+
-; |toplevel                                                 ; 5841 (2)            ; 2741 (3)                  ; 18432       ; 0            ; 0       ; 0         ; 4    ; 0            ; |toplevel                                                                                                                   ; toplevel             ; work         ;
+; |toplevel                                                 ; 5940 (3)            ; 2721 (3)                  ; 18432       ; 0            ; 0       ; 0         ; 4    ; 0            ; |toplevel                                                                                                                   ; toplevel             ; work         ;
 ;    |pll80mhz:pll_80mhz|                                   ; 0 (0)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|pll80mhz:pll_80mhz                                                                                                ; pll80mhz             ; work         ;
 ;       |altpll:altpll_component|                           ; 0 (0)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|pll80mhz:pll_80mhz|altpll:altpll_component                                                                        ; altpll               ; work         ;
 ;          |pll80mhz_altpll:auto_generated|                 ; 0 (0)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|pll80mhz:pll_80mhz|altpll:altpll_component|pll80mhz_altpll:auto_generated                                         ; pll80mhz_altpll      ; work         ;
-;    |soc:soc_instance|                                     ; 5839 (0)            ; 2738 (0)                  ; 18432       ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance                                                                                                  ; soc                  ; work         ;
-;       |cpu:cpu_instance|                                  ; 595 (69)            ; 318 (10)                  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|cpu:cpu_instance                                                                                 ; cpu                  ; work         ;
-;          |backend:backend|                                ; 526 (526)           ; 308 (308)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend                                                                 ; backend              ; work         ;
-;       |inst_rom:inst_rom|                                 ; 1 (1)               ; 0 (0)                     ; 16384       ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|inst_rom:inst_rom                                                                                ; inst_rom             ; work         ;
+;    |soc:soc_instance|                                     ; 5937 (0)            ; 2718 (0)                  ; 18432       ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance                                                                                                  ; soc                  ; work         ;
+;       |cpu:cpu_instance|                                  ; 712 (159)           ; 308 (10)                  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|cpu:cpu_instance                                                                                 ; cpu                  ; work         ;
+;          |backend:backend|                                ; 553 (553)           ; 298 (298)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend                                                                 ; backend              ; work         ;
+;       |inst_rom:inst_rom|                                 ; 2 (2)               ; 0 (0)                     ; 16384       ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|inst_rom:inst_rom                                                                                ; inst_rom             ; work         ;
 ;          |altsyncram:inst_rom_rtl_0|                      ; 0 (0)               ; 0 (0)                     ; 16384       ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|inst_rom:inst_rom|altsyncram:inst_rom_rtl_0                                                      ; altsyncram           ; work         ;
 ;             |altsyncram_vq91:auto_generated|              ; 0 (0)               ; 0 (0)                     ; 16384       ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|inst_rom:inst_rom|altsyncram:inst_rom_rtl_0|altsyncram_vq91:auto_generated                       ; altsyncram_vq91      ; work         ;
-;       |mmio_manager:mmio_manager|                         ; 48 (48)             ; 19 (19)                   ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|mmio_manager:mmio_manager                                                                        ; mmio_manager         ; work         ;
+;       |mmio_manager:mmio_manager|                         ; 47 (47)             ; 19 (19)                   ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|mmio_manager:mmio_manager                                                                        ; mmio_manager         ; work         ;
 ;          |altsyncram:dmem_rtl_0|                          ; 0 (0)               ; 0 (0)                     ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|mmio_manager:mmio_manager|altsyncram:dmem_rtl_0                                                  ; altsyncram           ; work         ;
 ;             |altsyncram_tlf1:auto_generated|              ; 0 (0)               ; 0 (0)                     ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|mmio_manager:mmio_manager|altsyncram:dmem_rtl_0|altsyncram_tlf1:auto_generated                   ; altsyncram_tlf1      ; work         ;
-;       |pmu:pmu_instance|                                  ; 5195 (5)            ; 2401 (2)                  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu_instance                                                                                 ; pmu                  ; work         ;
-;          |controller_driver:controller_driver|            ; 203 (33)            ; 103 (17)                  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver                                             ; controller_driver    ; work         ;
-;             |uart_receiver_nofifo:uart_receiver_instance| ; 170 (170)           ; 86 (86)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance ; uart_receiver_nofifo ; work         ;
+;       |pmu:pmu_instance|                                  ; 5176 (4)            ; 2391 (2)                  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu_instance                                                                                 ; pmu                  ; work         ;
+;          |controller_driver:controller_driver|            ; 188 (19)            ; 93 (7)                    ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver                                             ; controller_driver    ; work         ;
+;             |uart_receiver_nofifo:uart_receiver_instance| ; 169 (169)           ; 86 (86)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance ; uart_receiver_nofifo ; work         ;
 ;          |uart_transmitter:uart_transmitter|              ; 110 (110)           ; 45 (45)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu_instance|uart_transmitter:uart_transmitter                                               ; uart_transmitter     ; work         ;
-;          |vdc:vdc_instance|                               ; 4877 (4877)         ; 2251 (2251)               ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance                                                                ; vdc                  ; work         ;
+;          |vdc:vdc_instance|                               ; 4874 (4874)         ; 2251 (2251)               ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance                                                                ; vdc                  ; work         ;
 +-----------------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+-----------------------------------------------------------------------------------------------------------------------------+----------------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
@@ -339,21 +339,21 @@ Encoding Type:  One-Hot
 +-------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------+
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][3]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][0] ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[1][5]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][5] ;
+; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[2][5]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][5] ;
+; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[3][5]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][5] ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[1][6]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][6] ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[2][6]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][6] ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[3][6]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][6] ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[1][3]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][7] ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[1][7]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][7] ;
+; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[2][7]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][7] ;
+; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[3][7]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][7] ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[2][4]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[1][4] ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[3][4]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[1][4] ;
-; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[3][5]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[2][5] ;
-; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[3][7]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[2][7] ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][6]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][4] ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[1][2]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][4] ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][7]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][4] ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[1][4]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][5] ;
-; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[2][7]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][4] ;
-; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[2][5]                                                          ; Merged with soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][5] ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][4]                                                          ; Stuck at GND due to stuck port data_in                                           ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[0][7]                                                          ; Stuck at GND due to stuck port data_in                                           ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[1][7]                                                          ; Stuck at GND due to stuck port data_in                                           ;
@@ -375,12 +375,22 @@ Encoding Type:  One-Hot
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_display[7][7]                                                         ; Stuck at GND due to stuck port data_in                                           ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_display[8][7]                                                         ; Stuck at GND due to stuck port data_in                                           ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_display[9][7]                                                         ; Stuck at GND due to stuck port data_in                                           ;
+; soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[0][0]                                                                ; Stuck at GND due to stuck port data_in                                           ;
+; soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[0][1]                                                                ; Stuck at GND due to stuck port data_in                                           ;
+; soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[0][2]                                                                ; Stuck at GND due to stuck port data_in                                           ;
+; soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[0][3]                                                                ; Stuck at GND due to stuck port data_in                                           ;
+; soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[0][4]                                                                ; Stuck at GND due to stuck port data_in                                           ;
+; soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[0][5]                                                                ; Stuck at GND due to stuck port data_in                                           ;
+; soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[0][6]                                                                ; Stuck at GND due to stuck port data_in                                           ;
+; soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[0][7]                                                                ; Stuck at GND due to stuck port data_in                                           ;
+; soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[0][8]                                                                ; Stuck at GND due to stuck port data_in                                           ;
+; soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[0][9]                                                                ; Stuck at GND due to stuck port data_in                                           ;
 ; soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|rec_data_buffer[5]                                      ; Lost fanout                                                                      ;
 ; soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|data_reg[5] ; Lost fanout                                                                      ;
 ; soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[0][5]                                                          ; Stuck at VCC due to stuck port data_in                                           ;
 ; soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|state~6     ; Lost fanout                                                                      ;
 ; soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|state~7     ; Lost fanout                                                                      ;
-; Total Number of Removed Registers = 43                                                                                        ;                                                                                  ;
+; Total Number of Removed Registers = 53                                                                                        ;                                                                                  ;
 +-------------------------------------------------------------------------------------------------------------------------------+----------------------------------------------------------------------------------+
 
 
@@ -418,12 +428,12 @@ Encoding Type:  One-Hot
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 2741  ;
-; Number of registers using Synchronous Clear  ; 1162  ;
+; Total registers                              ; 2721  ;
+; Number of registers using Synchronous Clear  ; 1152  ;
 ; Number of registers using Synchronous Load   ; 15    ;
 ; Number of registers using Asynchronous Clear ; 0     ;
 ; Number of registers using Asynchronous Load  ; 0     ;
-; Number of registers using Clock Enable       ; 2721  ;
+; Number of registers using Clock Enable       ; 2701  ;
 ; Number of registers using Preset             ; 0     ;
 +----------------------------------------------+-------+
 
@@ -453,69 +463,82 @@ Encoding Type:  One-Hot
 +--------------------------------------------------------------+-------------------------------------------------------+------+
 
 
-+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                                                                                    ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
-; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                                                          ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
-; 3:1                ; 46 bits   ; 92 LEs        ; 46 LEs               ; 46 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|bit_clk_div_cntr[31]    ;
-; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|uart_transmitter:uart_transmitter|shift_reg[8]                                                          ;
-; 3:1                ; 1024 bits ; 2048 LEs      ; 1024 LEs             ; 1024 LEs               ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|vram[26][14]                                                                           ;
-; 3:1                ; 70 bits   ; 140 LEs       ; 70 LEs               ; 70 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_display[9][5]                                                                     ;
-; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|pc[3]                                                                                                   ;
-; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|u_vram_buffer_x[0]                                                                     ;
-; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|u_vram_buffer_y[0]                                                                     ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[0][5]                                                                           ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[1][1]                                                                           ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[2][6]                                                                           ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[3][0]                                                                           ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[4][6]                                                                           ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[5][7]                                                                           ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[6][6]                                                                           ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[7][6]                                                                           ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[8][3]                                                                           ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[9][3]                                                                           ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[10][3]                                                                          ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[11][3]                                                                          ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[12][0]                                                                          ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[13][2]                                                                          ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[14][2]                                                                          ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[15][3]                                                                          ;
-; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|mmio_manager:mmio_manager|rng_state[4]                                                                                   ;
-; 4:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|printer_x_ptr[5]                                                                       ;
-; 4:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|printer_y_ptr[5]                                                                       ;
-; 4:1                ; 11 bits   ; 22 LEs        ; 11 LEs               ; 11 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[3][3]                                                                      ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer_ptr[0]                                                                     ;
-; 5:1                ; 32 bits   ; 96 LEs        ; 32 LEs               ; 64 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|uart_transmitter:uart_transmitter|clk_div_cntr[2]                                                       ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[0][5]                                                                      ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[1][5]                                                                      ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[2][3]                                                                      ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[3][6]                                                                      ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[4][3]                                                                      ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[5][6]                                                                      ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[6][0]                                                                      ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[7][4]                                                                      ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[8][4]                                                                      ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[9][4]                                                                      ;
-; 5:1                ; 8 bits    ; 24 LEs        ; 8 LEs                ; 16 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_disp_val[0]                                                                        ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|rec_data_buffer[0]                                                  ;
-; 5:1                ; 10 bits   ; 30 LEs        ; 10 LEs               ; 20 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|auto_rst_timer[9]                                                   ;
-; 6:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|sample_clk_div_cntr[29] ;
-; 6:1                ; 2 bits    ; 8 LEs         ; 6 LEs                ; 2 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|wb_buffer.wb_dest[0]                                                                    ;
-; 7:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|wb_buffer.wb_dest[2]                                                                    ;
-; 7:1                ; 2 bits    ; 8 LEs         ; 2 LEs                ; 6 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|bit_sample_cntr[1]      ;
-; 33:1               ; 4 bits    ; 88 LEs        ; 56 LEs               ; 32 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|vdc_fsm[3]                                                                             ;
-; 29:1               ; 2 bits    ; 38 LEs        ; 28 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|uart_transmitter:uart_transmitter|shift_reg[3]                                                          ;
-; 29:1               ; 2 bits    ; 38 LEs        ; 28 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|uart_transmitter:uart_transmitter|shift_reg[1]                                                          ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 14 LEs               ; 7 LEs                  ; No         ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|wb_data[7]                                                                              ;
-; 18:1               ; 8 bits    ; 96 LEs        ; 96 LEs               ; 0 LEs                  ; No         ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|o_data[5]                                                                               ;
-; 6:1                ; 8 bits    ; 32 LEs        ; 24 LEs               ; 8 LEs                  ; No         ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|ctrl.alu_src2[7]                                                                        ;
-; 7:1                ; 6 bits    ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|Selector10                                                                              ;
-; 20:1               ; 8 bits    ; 104 LEs       ; 96 LEs               ; 8 LEs                  ; No         ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|ctrl.alu_src1[0]                                                                        ;
-; 10:1               ; 10 bits   ; 60 LEs        ; 40 LEs               ; 20 LEs                 ; No         ; |toplevel|soc:soc_instance|cpu:cpu_instance|o_inst_addr[5]                                                                                          ;
-; 10:1               ; 2 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|state                   ;
-; 10:1               ; 2 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|state                   ;
-+--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------------------------------------------------------------------+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                                                                                   ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                                                                                         ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------------------------------------------------------------------------------------------+
+; 3:1                ; 54 bits   ; 108 LEs       ; 54 LEs               ; 54 LEs                 ; Yes        ; |toplevel|soc:soc_instance|mmio_manager:mmio_manager|rng_state[3]                                                                                  ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[1][1]                                                                           ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[9][5]                                                                           ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[5][3]                                                                           ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[13][5]                                                                          ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[3][0]                                                                           ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[11][4]                                                                          ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[7][3]                                                                           ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[15][6]                                                                          ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[2][8]                                                                           ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[10][5]                                                                          ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[6][4]                                                                           ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[14][1]                                                                          ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[4][4]                                                                           ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[12][3]                                                                          ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|cstack[8][3]                                                                           ;
+; 3:1                ; 3 bits    ; 6 LEs         ; 3 LEs                ; 3 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|uart_transmitter:uart_transmitter|shift_reg[9]                                                         ;
+; 3:1                ; 1024 bits ; 2048 LEs      ; 1024 LEs             ; 1024 LEs               ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|vram[29][31]                                                                          ;
+; 3:1                ; 70 bits   ; 140 LEs       ; 70 LEs               ; 70 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_display[0][3]                                                                    ;
+; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|pc[1]                                                                                                  ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|u_vram_buffer_x[3]                                                                    ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|u_vram_buffer_y[1]                                                                    ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[0][6]                                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[1][7]                                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[2][0]                                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[3][0]                                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[4][2]                                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[5][4]                                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[6][7]                                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[7][6]                                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[8][7]                                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[9][1]                                                                          ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[10][6]                                                                         ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[11][3]                                                                         ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[12][1]                                                                         ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[13][1]                                                                         ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[14][2]                                                                         ;
+; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|regfile[15][1]                                                                         ;
+; 4:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|printer_x_ptr[5]                                                                      ;
+; 4:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|printer_y_ptr[3]                                                                      ;
+; 4:1                ; 11 bits   ; 22 LEs        ; 11 LEs               ; 11 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_display[1][1]                                                                     ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer_ptr[3]                                                                    ;
+; 5:1                ; 32 bits   ; 96 LEs        ; 32 LEs               ; 64 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|uart_transmitter:uart_transmitter|clk_div_cntr[18]                                                     ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[0][0]                                                                     ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[1][5]                                                                     ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[2][5]                                                                     ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[3][6]                                                                     ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[4][3]                                                                     ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[5][3]                                                                     ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[6][2]                                                                     ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[7][4]                                                                     ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[8][3]                                                                     ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|char_buffer[9][5]                                                                     ;
+; 5:1                ; 8 bits    ; 24 LEs        ; 8 LEs                ; 16 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|num_disp_val[6]                                                                       ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|rec_data_buffer[0]                                                 ;
+; 6:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|sample_clk_div_cntr[1] ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 6 LEs                ; 2 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|wb_buffer.wb_dest[0]                                                                   ;
+; 7:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|wb_buffer.wb_dest[2]                                                                   ;
+; 7:1                ; 2 bits    ; 8 LEs         ; 2 LEs                ; 6 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|bit_sample_cntr[1]     ;
+; 33:1               ; 4 bits    ; 88 LEs        ; 56 LEs               ; 32 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance|vdc_fsm[2]                                                                            ;
+; 29:1               ; 2 bits    ; 38 LEs        ; 28 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|uart_transmitter:uart_transmitter|shift_reg[3]                                                         ;
+; 29:1               ; 2 bits    ; 38 LEs        ; 28 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu_instance|uart_transmitter:uart_transmitter|shift_reg[1]                                                         ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 14 LEs               ; 7 LEs                  ; No         ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|wb_data[1]                                                                             ;
+; 18:1               ; 8 bits    ; 96 LEs        ; 96 LEs               ; 0 LEs                  ; No         ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|o_data[4]                                                                              ;
+; 6:1                ; 8 bits    ; 32 LEs        ; 24 LEs               ; 8 LEs                  ; No         ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|ctrl.alu_src2[6]                                                                       ;
+; 7:1                ; 6 bits    ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|Selector8                                                                              ;
+; 20:1               ; 8 bits    ; 104 LEs       ; 96 LEs               ; 8 LEs                  ; No         ; |toplevel|soc:soc_instance|cpu:cpu_instance|backend:backend|ctrl.alu_src1[5]                                                                       ;
+; 10:1               ; 2 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|state                  ;
+; 10:1               ; 2 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; No         ; |toplevel|soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|state                  ;
+; 25:1               ; 10 bits   ; 160 LEs       ; 140 LEs              ; 20 LEs                 ; No         ; |toplevel|soc:soc_instance|cpu:cpu_instance|o_inst_addr[8]                                                                                         ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------------------------------------------------------------------------------------------------+
 
 
 +--------------------------------------------------------------------------------------------------------------------+
@@ -1198,28 +1221,28 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
 ; boundary_port         ; 4                           ;
-; cycloneiii_ff         ; 2741                        ;
-;     ENA               ; 1547                        ;
-;     ENA SCLR          ; 1161                        ;
+; cycloneiii_ff         ; 2721                        ;
+;     ENA               ; 1537                        ;
+;     ENA SCLR          ; 1151                        ;
 ;     ENA SLD           ; 13                          ;
 ;     SCLR              ; 1                           ;
 ;     SLD               ; 2                           ;
 ;     plain             ; 17                          ;
-; cycloneiii_lcell_comb ; 5842                        ;
-;     arith             ; 159                         ;
-;         2 data inputs ; 134                         ;
-;         3 data inputs ; 25                          ;
-;     normal            ; 5683                        ;
+; cycloneiii_lcell_comb ; 5941                        ;
+;     arith             ; 142                         ;
+;         2 data inputs ; 118                         ;
+;         3 data inputs ; 24                          ;
+;     normal            ; 5799                        ;
 ;         0 data inputs ; 3                           ;
-;         1 data inputs ; 30                          ;
-;         2 data inputs ; 1283                        ;
-;         3 data inputs ; 194                         ;
-;         4 data inputs ; 4173                        ;
+;         1 data inputs ; 12                          ;
+;         2 data inputs ; 1418                        ;
+;         3 data inputs ; 189                         ;
+;         4 data inputs ; 4177                        ;
 ; cycloneiii_pll        ; 1                           ;
 ; cycloneiii_ram_block  ; 24                          ;
 ;                       ;                             ;
-; Max LUT depth         ; 14.30                       ;
-; Average LUT depth     ; 6.57                        ;
+; Max LUT depth         ; 16.40                       ;
+; Average LUT depth     ; 6.71                        ;
 +-----------------------+-----------------------------+
 
 
@@ -1228,7 +1251,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:46     ;
+; Top            ; 00:00:41     ;
 +----------------+--------------+
 
 
@@ -1238,7 +1261,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
-    Info: Processing started: Thu Aug  6 22:56:24 2026
+    Info: Processing started: Fri Aug  7 17:51:06 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off DE0-BPU2 -c DE0-BPU2
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
@@ -1341,38 +1364,35 @@ Info (12021): Found 1 design units, including 1 entities, in source file db/pll8
 Info (12128): Elaborating entity "pll80mhz_altpll" for hierarchy "pll80mhz:pll_80mhz|altpll:altpll_component|pll80mhz_altpll:auto_generated" File: c:/intelfpga_lite/21.1/quartus/libraries/megafunctions/altpll.tdf Line: 898
 Info (12128): Elaborating entity "soc" for hierarchy "soc:soc_instance" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/toplevel.sv Line: 50
 Info (12128): Elaborating entity "pmu" for hierarchy "soc:soc_instance|pmu:pmu_instance" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/soc.sv Line: 38
-Warning (10036): Verilog HDL or VHDL warning at pmu.sv(93): object "debug_illegal_req" assigned a value but never read File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/pmu.sv Line: 93
-Info (12128): Elaborating entity "controller_driver" for hierarchy "soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/pmu.sv Line: 43
-Warning (10230): Verilog HDL assignment warning at controller_driver.sv(61): truncated value with size 32 to match size of target (10) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/controller_driver.sv Line: 61
-Info (12128): Elaborating entity "uart_receiver_nofifo" for hierarchy "soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/controller_driver.sv Line: 35
+Warning (10036): Verilog HDL or VHDL warning at pmu.sv(94): object "debug_illegal_req" assigned a value but never read File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/pmu.sv Line: 94
+Info (12128): Elaborating entity "controller_driver" for hierarchy "soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/pmu.sv Line: 44
+Warning (10230): Verilog HDL assignment warning at controller_driver.sv(62): truncated value with size 32 to match size of target (10) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/controller_driver.sv Line: 62
+Info (12128): Elaborating entity "uart_receiver_nofifo" for hierarchy "soc:soc_instance|pmu:pmu_instance|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/controller_driver.sv Line: 36
 Warning (10230): Verilog HDL assignment warning at uart_receiver_nofifo.sv(102): truncated value with size 32 to match size of target (2) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/uart/uart_receiver_nofifo.sv Line: 102
 Warning (10230): Verilog HDL assignment warning at uart_receiver_nofifo.sv(121): truncated value with size 32 to match size of target (2) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/uart/uart_receiver_nofifo.sv Line: 121
 Warning (10230): Verilog HDL assignment warning at uart_receiver_nofifo.sv(127): truncated value with size 32 to match size of target (3) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/uart/uart_receiver_nofifo.sv Line: 127
-Info (12128): Elaborating entity "vdc" for hierarchy "soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/pmu.sv Line: 67
+Info (12128): Elaborating entity "vdc" for hierarchy "soc:soc_instance|pmu:pmu_instance|vdc:vdc_instance" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/pmu.sv Line: 68
 Warning (10230): Verilog HDL assignment warning at vdc.sv(233): truncated value with size 32 to match size of target (4) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 233
 Warning (10230): Verilog HDL assignment warning at vdc.sv(306): truncated value with size 32 to match size of target (6) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 306
 Warning (10230): Verilog HDL assignment warning at vdc.sv(307): truncated value with size 32 to match size of target (6) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 307
-Info (12128): Elaborating entity "uart_transmitter" for hierarchy "soc:soc_instance|pmu:pmu_instance|uart_transmitter:uart_transmitter" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/pmu.sv Line: 80
+Info (12128): Elaborating entity "uart_transmitter" for hierarchy "soc:soc_instance|pmu:pmu_instance|uart_transmitter:uart_transmitter" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/pmu.sv Line: 81
 Info (12128): Elaborating entity "mmio_manager" for hierarchy "soc:soc_instance|mmio_manager:mmio_manager" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/soc.sv Line: 64
 Warning (10230): Verilog HDL assignment warning at mmio_manager.sv(55): truncated value with size 32 to match size of target (8) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/mmio_manager.sv Line: 55
 Warning (10230): Verilog HDL assignment warning at mmio_manager.sv(71): truncated value with size 32 to match size of target (8) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/mmio_manager.sv Line: 71
-Warning (10230): Verilog HDL assignment warning at mmio_manager.sv(107): truncated value with size 32 to match size of target (4) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/mmio_manager.sv Line: 107
 Info (12128): Elaborating entity "cpu" for hierarchy "soc:soc_instance|cpu:cpu_instance" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/soc.sv Line: 82
 Warning (10230): Verilog HDL assignment warning at cpu.sv(37): truncated value with size 32 to match size of target (10) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/cpu/cpu.sv Line: 37
 Warning (10230): Verilog HDL assignment warning at cpu.sv(42): truncated value with size 32 to match size of target (10) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/cpu/cpu.sv Line: 42
 Info (12128): Elaborating entity "backend" for hierarchy "soc:soc_instance|cpu:cpu_instance|backend:backend" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/cpu/cpu.sv Line: 62
 Warning (10230): Verilog HDL assignment warning at backend.sv(184): truncated value with size 32 to match size of target (9) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/cpu/backend/backend.sv Line: 184
-Warning (10230): Verilog HDL assignment warning at backend.sv(207): truncated value with size 32 to match size of target (4) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/cpu/backend/backend.sv Line: 207
-Warning (10230): Verilog HDL assignment warning at backend.sv(209): truncated value with size 32 to match size of target (4) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/cpu/backend/backend.sv Line: 209
-Warning (10230): Verilog HDL assignment warning at backend.sv(210): truncated value with size 32 to match size of target (10) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/cpu/backend/backend.sv Line: 210
+Warning (10230): Verilog HDL assignment warning at backend.sv(210): truncated value with size 32 to match size of target (4) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/cpu/backend/backend.sv Line: 210
+Warning (10230): Verilog HDL assignment warning at backend.sv(212): truncated value with size 32 to match size of target (4) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/cpu/backend/backend.sv Line: 212
+Warning (10230): Verilog HDL assignment warning at backend.sv(213): truncated value with size 32 to match size of target (10) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/cpu/backend/backend.sv Line: 213
 Info (12128): Elaborating entity "inst_rom" for hierarchy "soc:soc_instance|inst_rom:inst_rom" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/soc.sv Line: 92
-Warning (10850): Verilog HDL warning at inst_rom.sv(24): number of words (298) in memory file does not match the number of elements in the address range [0:1023] File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/inst_rom/inst_rom.sv Line: 24
+Warning (10850): Verilog HDL warning at inst_rom.sv(24): number of words (769) in memory file does not match the number of elements in the address range [0:1023] File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/inst_rom/inst_rom.sv Line: 24
 Warning (10030): Net "inst_rom.data_a" at inst_rom.sv(14) has no driver or initial value, using a default initial value '0' File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/inst_rom/inst_rom.sv Line: 14
 Warning (10030): Net "inst_rom.waddr_a" at inst_rom.sv(14) has no driver or initial value, using a default initial value '0' File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/inst_rom/inst_rom.sv Line: 14
 Warning (10030): Net "inst_rom.we_a" at inst_rom.sv(14) has no driver or initial value, using a default initial value '0' File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/inst_rom/inst_rom.sv Line: 14
 Warning (276027): Inferred dual-clock RAM node "soc:soc_instance|mmio_manager:mmio_manager|dmem_rtl_0" from synchronous design logic.  The read-during-write behavior of a dual-clock RAM is undefined and may not match the behavior of the original design.
-Info (276014): Found 1 instances of uninferred RAM logic
-    Info (276007): RAM logic "soc:soc_instance|cpu:cpu_instance|backend:backend|cstack" is uninferred due to asynchronous read logic File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/cpu/backend/backend.sv Line: 46
 Info (19000): Inferred 2 megafunctions from design logic
     Info (276029): Inferred altsyncram megafunction from the following design logic: "soc:soc_instance|inst_rom:inst_rom|inst_rom_rtl_0" 
         Info (286033): Parameter OPERATION_MODE set to ROM
@@ -1443,17 +1463,17 @@ Info (17049): 4 registers lost all their fanouts during netlist optimizations.
 Info (144001): Generated suppressed messages file E:/Programacion/Projects/Hardware/DE0-BPU2/projects/quartus/output_files/DE0-BPU2.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 1 node(s), including 0 DDIO, 1 PLL, 0 transceiver and 0 LCELL
-Info (21057): Implemented 6238 device resources after synthesis - the final resource count might be different
+Info (21057): Implemented 6193 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 3 input pins
     Info (21059): Implemented 1 output pins
-    Info (21061): Implemented 6209 logic cells
+    Info (21061): Implemented 6164 logic cells
     Info (21064): Implemented 24 RAM segments
     Info (21065): Implemented 1 PLLs
-Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 25 warnings
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 24 warnings
     Info: Peak virtual memory: 4923 megabytes
-    Info: Processing ended: Thu Aug  6 22:57:32 2026
-    Info: Elapsed time: 00:01:08
-    Info: Total CPU time (on all processors): 00:01:32
+    Info: Processing ended: Fri Aug  7 17:52:08 2026
+    Info: Elapsed time: 00:01:02
+    Info: Total CPU time (on all processors): 00:01:24
 
 
 +------------------------------------------+

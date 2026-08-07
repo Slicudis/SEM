@@ -202,6 +202,9 @@ module backend #(
     //Call stack
 
     always_ff @(posedge i_clk) begin
+        if(i_sync_rst) begin
+            cstack <= '{default:0};
+        end
         if(i_clk_en && ctrl.cstack_en) begin
             if(ctrl.cstack_mode == ctrl_pckg::CSTACK_POP) begin
                 cstack_ptr <= cstack_ptr - 1;

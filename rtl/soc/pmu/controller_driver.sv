@@ -6,10 +6,11 @@ module controller_driver #(
     input  wire i_clk_en,
     input  wire i_sync_rst,
     
-    //User GPU interface
+    //User PMU interface
+    input  wire       i_req,
     output wire [7:0] o_decoded_controller,
 
-    //Special GPU interface
+    //Special PMU interface
     output wire       o_data_rdy_notif,
     output wire [7:0] o_raw_byte,
     
@@ -71,7 +72,7 @@ module controller_driver #(
         end else if(i_clk_en) begin
             if(rec_data_rdy_notif) begin
                 rec_data_buffer <= rec_data;
-            end else if(auto_rst_timer_thit) begin
+            end else if(/*auto_rst_timer_thit*/i_req) begin
                 rec_data_buffer <= 0;
             end
         end

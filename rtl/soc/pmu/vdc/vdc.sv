@@ -223,10 +223,10 @@ module vdc #(
 
     always_ff @(posedge i_clk) begin
         if(i_sync_rst) begin
-            char_buffer <= '{default:"_"};
+            char_buffer <= '{default:" "};
         end else if(i_clk_en) begin
             if(char_buffer_rst) begin
-                char_buffer <= '{default:"_"};
+                char_buffer <= '{default:" "};
                 char_buffer_ptr <= 0;
             end else if(char_buffer_write) begin
                 char_buffer[char_buffer_ptr] <= bpu2char_ascii_lut_pckg::lut[wdata_buffer[4:0]];
