@@ -19,22 +19,27 @@ module soc #(
     wire [3:0] pmu_i_opcode;
     wire [7:0] pmu_i_wdata;
 
+    wire       pmu_o_global_rst;
+    wire [2:0] pmu_o_rom_sel;
+
     pmu #(
         .UART_BAUDRATE (BAUD_RATE),
         .CLOCK_FREQ    (CLK_FREQ),
         .DEBUG_MODE    (DEBUG_MODE)
-    ) pmu_instance (
-        .i_clk      (i_clk),
-        .i_clk_en   (i_clk_en),
-        .i_sync_rst (i_sync_rst),
-        .i_req      (pmu_i_req),
-        .i_rw       (pmu_i_rw),
-        .i_opcode   (pmu_i_opcode),
-        .i_wdata    (pmu_i_wdata),
-        .o_busy     (pmu_o_busy),
-        .o_data     (pmu_o_data),
-        .i_uart_rx  (i_rx),
-        .o_uart_tx  (o_tx)
+    ) pmu (
+        .i_clk        (i_clk),
+        .i_clk_en     (i_clk_en),
+        .i_sync_rst   (i_sync_rst || pmu_o_global_rst),
+        .i_req        (pmu_i_req),
+        .i_rw         (pmu_i_rw),
+        .i_opcode     (pmu_i_opcode),
+        .i_wdata      (pmu_i_wdata),
+        .o_busy       (pmu_o_busy),
+        .o_data       (pmu_o_data),
+        .o_global_rst (pmu_o_global_rst),
+        .o_rom_sel    (pmu_o_rom_sel),
+        .i_uart_rx    (i_rx),
+        .o_uart_tx    (o_tx)
     );
 
     wire       mem_i_req;
@@ -48,7 +53,7 @@ module soc #(
     mmio_manager mmio_manager (
         .i_clk        (i_clk),
         .i_clk_en     (i_clk_en),
-        .i_sync_rst   (i_sync_rst),
+        .i_sync_rst   (i_sync_rst || pmu_o_global_rst),
         .i_req        (mem_i_req),
         .i_rw         (mem_i_rw),
         .i_addr       (mem_i_addr),
@@ -67,10 +72,10 @@ module soc #(
     wire [9:0]  cpu_o_inst_addr;
     wire [15:0] cpu_i_inst;
 
-    cpu cpu_instance (
+    cpu cpu (
         .i_clk       (i_clk),
         .i_clk_en    (i_clk_en && !pmu_o_busy && !mem_o_rst_busy),
-        .i_sync_rst  (i_sync_rst),
+        .i_sync_rst  (i_sync_rst || pmu_o_global_rst),
         .o_inst_req  (cpu_o_inst_req),
         .o_inst_addr (cpu_o_inst_addr),
         .i_inst      (cpu_i_inst),
@@ -82,13 +87,14 @@ module soc #(
     );
 
    inst_rom #(
-    .ROMFILEPATH ("/mnt/e/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/inst_rom/rom.bin")
+    .TB_MODE (DEBUG_MODE)
    ) inst_rom (
-    .i_clk    (i_clk),
-    .i_clk_en (i_clk_en),
-    .i_req    (cpu_o_inst_req),
-    .i_addr   (cpu_o_inst_addr),
-    .o_data   (cpu_i_inst)
+    .i_clk     (i_clk),
+    .i_clk_en  (i_clk_en),
+    .i_rom_sel (pmu_o_rom_sel),
+    .i_req     (cpu_o_inst_req),
+    .i_addr    (cpu_o_inst_addr),
+    .o_data    (cpu_i_inst)
    );
 
 

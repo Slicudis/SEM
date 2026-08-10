@@ -51,13 +51,7 @@ str r15 r0 draw
         rsh r7 r7
         ldi r5 0b11
         .rejection_loop
-            #lod r15 r4 random
-			ldi r15 239
-			lod r15 r4 0
-			adi r4 1
-			str r15 r4 0
-			ldi r15 buffer_chars
-			
+            lod r15 r4 random
             and r4 r5 r4
             cmp r4 r7
             brh ge .rejection_loop

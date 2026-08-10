@@ -47,9 +47,9 @@ LDI r15 clear_screen_buffer // clear screen buffer
 STR r15 r0
 LDI r15 240
 LDI r1 30
-LDI r2 2
-LDI r3 10
-LDI r4 21
+LDI r2 1
+LDI r3 9
+LDI r4 22
 .x_loop
 SUB r3 r4 r0
 BRH eq .x_loop_end
@@ -62,7 +62,7 @@ ADI r3 1
 JMP .x_loop
 .x_loop_end
 LDI r1 31
-LDI r3 10
+LDI r3 9
 .y_loop
 SUB r2 r1 r0
 BRH eq .y_loop_end
@@ -74,12 +74,12 @@ STR r15 r0 2
 ADI r2 1
 JMP .y_loop
 .y_loop_end
-LDI r1 20
+LDI r1 21
 LDI r2 23
 STR r15 r1 0
 STR r15 r2 1
 STR r15 r0 2
-LDI r1 11
+LDI r1 10
 STR r15 r1 0
 STR r15 r2 1
 STR r15 r0 2
@@ -915,13 +915,6 @@ LDI r14 75
 CAL .wait
 JMP .piece_loop
 
-.wait // waits 3 * r14 instructions
-ADI r14 -1
-BRH eq .end_wait
-JMP .wait
-.end_wait
-RET
-
 .handle_line_counts
 LDI r11 0
 ADD r0 r6 r1 // copy piece type
@@ -1168,12 +1161,12 @@ LDI r14 "R"
 STR r15 r14
 LDI r15 buffer_chars
 STR r15 r0
-LDI r2 2 // start y
-LDI r3 21 // end x
+LDI r2 1 // start y
+LDI r3 22 // end x
 LDI r4 30 // end y
 LDI r15 240
 .lose_loop_a
-LDI r1 10 // start x
+LDI r1 9 // start x
 ADI r2 1
 SUB r2 r4 r0
 BRH eq .lose_loop_end
@@ -1188,6 +1181,13 @@ STR r15 r0 5
 JMP .lose_loop_b
 .lose_loop_end
 HLT
+
+.wait // waits 3 * r14 instructions
+ADI r14 -1
+BRH eq .end_wait
+JMP .wait
+.end_wait
+RET
 
 .go_back_buffer // buffers screen and returns
 STR r15 r0 5

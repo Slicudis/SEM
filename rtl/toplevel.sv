@@ -39,7 +39,7 @@ module toplevel (
     //* === SOC SETUP ===
 
     soc #(
-        .BAUD_RATE (115200),
+        .BAUD_RATE (76800),
         .CLK_FREQ  (80000000)
     ) soc_instance (
         .i_clk      (clk),

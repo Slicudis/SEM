@@ -370,7 +370,7 @@ module vdc #(
         if(DEBUG_MODE) begin
             always_ff @(posedge i_clk) begin
                 if(i_clk_en && o_uart_send_req) begin
-                    $write("%c", o_uart_send_data);
+                    //$write("%c", o_uart_send_data);
                 end
             end
         end

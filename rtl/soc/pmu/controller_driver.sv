@@ -7,6 +7,7 @@ module controller_driver #(
     input  wire i_sync_rst,
     
     //User PMU interface
+    input  wire       i_controller_type,
     input  wire       i_req,
     output wire [7:0] o_decoded_controller,
 
@@ -46,8 +47,8 @@ module controller_driver #(
     */
 
     //AUTO-RESET TIMER
-    localparam ARSTTIMERWIDTH = $clog2(CLOCK_FREQ/UART_BAUDRATE-1);
-    localparam ARSTTIMERTHRESHOLD = (CLOCK_FREQ/UART_BAUDRATE-1);
+    localparam ARSTTIMERWIDTH = $bits(ARSTTIMERTHRESHOLD);
+    localparam ARSTTIMERTHRESHOLD = ((CLOCK_FREQ/UART_BAUDRATE)*10*34*34*2)-1;
     
     reg [ARSTTIMERWIDTH-1:0] auto_rst_timer;
     wire auto_rst_timer_thit = auto_rst_timer == ARSTTIMERWIDTH'(ARSTTIMERTHRESHOLD);
@@ -72,7 +73,7 @@ module controller_driver #(
         end else if(i_clk_en) begin
             if(rec_data_rdy_notif) begin
                 rec_data_buffer <= rec_data;
-            end else if(/*auto_rst_timer_thit*/i_req) begin
+            end else if(i_controller_type ? auto_rst_timer_thit : i_req) begin
                 rec_data_buffer <= 0;
             end
         end
