@@ -1,8 +1,7 @@
 //TODO: Make the thing look nicer by making a control lines struct package and modules for each thing.
 
 module vdc #(
-    parameter bit DEBUG_MODE = 0,
-    parameter bit FRAME_LOCK = 1
+    parameter bit DEBUG_MODE = 0
 )(
     input wire        i_clk,
     input wire        i_clk_en,
@@ -20,7 +19,7 @@ module vdc #(
     output wire [7:0] o_uart_send_data
 );
 
-    reg frame_lock;
+    wire frame_lock;
     wire misc_buffer_push_available;
     wire vram_buffer_push_available;
 
@@ -103,76 +102,26 @@ module vdc #(
 
     //Video printer
 
-    reg [5:0] printer_x_ptr;
-    reg [5:0] printer_y_ptr;
-
-    always_ff @(posedge i_clk) begin
-        if(i_sync_rst) begin
-            printer_x_ptr <= 0;
-            printer_y_ptr <= 32;
-        end else if(i_clk_en) begin
-            if(!i_uart_busy) begin
-                printer_x_ptr <= (printer_x_ptr == 33) ? 0 : (printer_x_ptr + 1);
-                if(printer_x_ptr == 33) printer_y_ptr <= (printer_y_ptr == 0) ? 32 : (printer_y_ptr - 1);
-            end
-        end
-    end
-
-    assign misc_buffer_push_available = (printer_y_ptr < 32);
-    assign vram_buffer_push_available = ((printer_x_ptr == 33) && (printer_y_ptr == 0)) || (printer_y_ptr == 32);
-
-    /*
-        (char display)         (number display)  
-        XXXXXXXXXX                  -000  (MISC displays)
-        ################################  (pixel display row 0)
-        ################################  (pixel display row 1)
-        ...
-        ################################  (pixel display row 31)
-    */
-
-    logic [7:0] ascii_char_to_print;
-    always_comb begin
-        ascii_char_to_print = vram_vals[printer_x_ptr[4:0]][printer_y_ptr[4:0]] ? "#" : " ";
-
-        if(printer_y_ptr == 32) begin
-            ascii_char_to_print = char_display_vals[printer_x_ptr[3:0]];
-            if(printer_x_ptr >= 10) ascii_char_to_print = " ";
-            if(printer_x_ptr >= 28) ascii_char_to_print = num_display_vals[printer_x_ptr[1:0]];
-        end
-
-        if(printer_x_ptr == 32) ascii_char_to_print = "\n";
-        if(printer_x_ptr == 33) ascii_char_to_print = "\r";
-
-        if((printer_y_ptr == 0) && (printer_x_ptr == 31)) ascii_char_to_print = 8'h1b;
-        if((printer_y_ptr == 0) && (printer_x_ptr == 32)) ascii_char_to_print = "[";
-        if((printer_y_ptr == 0) && (printer_x_ptr == 33)) ascii_char_to_print = "H";
-
-    end
-
-    //Frame lock logic
-    generate
-        if(FRAME_LOCK) begin
-            always_ff @(posedge i_clk) begin
-                if(i_sync_rst) begin
-                    frame_lock <= 0;
-                end else if(i_clk_en) begin
-                    if((vdc_fsm_val == VRAM_BUFFER_PUSH) && !frame_lock) begin
-                        frame_lock <= 1;
-                    end else if((printer_x_ptr == 33) && (printer_y_ptr == 0) && !i_uart_busy) begin
-                        frame_lock <= 0;
-                    end
-                end
-            end
-        end
-    endgenerate
+    video_printer video_printer (
+        .i_clk                        (i_clk),
+        .i_clk_en                     (i_clk_en),
+        .i_sync_rst                   (i_sync_rst),
+        .i_uart_busy                  (i_uart_busy),
+        .i_vram_vals                  (vram_vals),
+        .i_char_display_vals          (char_display_vals),
+        .i_num_display_vals           (num_display_vals),
+        .i_vdc_fsm_val                (vdc_fsm_val),
+        .o_misc_buffer_push_available (misc_buffer_push_available),
+        .o_vram_buffer_push_available (vram_buffer_push_available),
+        .o_frame_lock                 (frame_lock),
+        .o_uart_send_req              (o_uart_send_req),
+        .o_uart_send_data             (o_uart_send_data)
+    );
 
     assign o_busy = vdc_fsm_val != IDLE;
 
     assign o_pixel_data = vram_buffer_buffer;
-    assign o_uart_send_req = !i_uart_busy;
-    assign o_uart_send_data = ascii_char_to_print;
 
-    
 
     //Debug mode shenanigans
 

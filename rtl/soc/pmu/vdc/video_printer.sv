@@ -11,6 +11,7 @@ module video_printer (
 
     output wire              o_misc_buffer_push_available,
     output wire              o_vram_buffer_push_available,
+    output wire              o_frame_lock,
 
     output wire              o_uart_send_req,
     output wire [7:0]        o_uart_send_data
