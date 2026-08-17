@@ -100,8 +100,8 @@ module controller_driver #(
             "w", "W": decoded_controller = 8'b00001000; //UP
             "j", "J": decoded_controller = 8'b00010000; //A
             "k", "K": decoded_controller = 8'b00100000; //B
-            "e", "E": decoded_controller = 8'b01000000; //START
-            "r", "R": decoded_controller = 8'b10000000; //SELECT
+            "y", "Y": decoded_controller = 8'b01000000; //START
+            "t", "T": decoded_controller = 8'b10000000; //SELECT
             default:  decoded_controller = 8'h0;
         endcase
     end

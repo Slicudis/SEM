@@ -18,7 +18,7 @@ module backend #(
 
     input  wire [7:0]  i_data
 );
-
+    //(I had to declare things here because otherwise Verilator fucking complains)
     //Writeback stage structures
 
     ctrl_pckg::wb_buffer_t wb_buffer;
@@ -30,9 +30,8 @@ module backend #(
 
     wire [3:0] rf_a_addr = i_inst[11:8];
     wire [3:0] rf_b_addr = i_inst[7:4];
-    wire [3:0] rf_c_addr = i_inst[3:0];
 
-    reg [7:0] regfile [15:0];
+    reg [7:0]  regfile [15:0];
 
     wire       forward_a_valid = (wb_buffer.wb_en && (wb_buffer.wb_dest == rf_a_addr));
     wire [7:0] forwarded_a     = forward_a_valid ? wb_data : regfile[rf_a_addr];
@@ -42,178 +41,49 @@ module backend #(
     wire [7:0] forwarded_b     = forward_b_valid ? wb_data : regfile[rf_b_addr];
     wire [7:0] rf_src_b_data   = (rf_b_addr == 4'h0) ? 8'h0 : forwarded_b;
 
-    reg [3:0] cstack_ptr;
-    reg [9:0] cstack [15:0];
+    wire [9:0] cstack_top_data;
 
-    reg [1:0] flags;
-    
-    ctrl_pckg::ctrl_t ctrl; //Decoded instruction
+    wire [1:0] flags;
 
     //Instruction decode logic
 
-    always_comb begin
-        ctrl = '0;
-        case(i_inst[15:12])
-            ctrl_pckg::NOP: ctrl = '0;
-            ctrl_pckg::HLT: begin
-                ctrl.pc_jmp = 1'b1;
-                ctrl.brh_tgt = i_pc;
-                end
-            ctrl_pckg::ADD: begin
-                ctrl.wb_en = 1'b1;
-                ctrl.wb_sel = ctrl_pckg::WB_SEL_ALU;
-                ctrl.wb_dest = rf_c_addr;
-                ctrl.alu_func = ctrl_pckg::ALU_ADD;
-                ctrl.alu_src1 = rf_src_a_data;
-                ctrl.alu_src2 = rf_src_b_data;
-                ctrl.set_flags = 1'b1;
-                end
-            ctrl_pckg::SUB: begin
-                ctrl.wb_en = 1'b1;
-                ctrl.wb_sel = ctrl_pckg::WB_SEL_ALU;
-                ctrl.wb_dest = rf_c_addr;
-                ctrl.alu_func = ctrl_pckg::ALU_SUB;
-                ctrl.alu_src1 = rf_src_a_data;
-                ctrl.alu_src2 = rf_src_b_data;
-                ctrl.set_flags = 1'b1;
-                end
-            ctrl_pckg::NOR: begin
-                ctrl.wb_en = 1'b1;
-                ctrl.wb_sel = ctrl_pckg::WB_SEL_ALU;
-                ctrl.wb_dest = rf_c_addr;
-                ctrl.alu_func = ctrl_pckg::ALU_NOR;
-                ctrl.alu_src1 = rf_src_a_data;
-                ctrl.alu_src2 = rf_src_b_data;
-                ctrl.set_flags = 1'b1;
-                end
-            ctrl_pckg::AND: begin
-                ctrl.wb_en = 1'b1;
-                ctrl.wb_sel = ctrl_pckg::WB_SEL_ALU;
-                ctrl.wb_dest = rf_c_addr;
-                ctrl.alu_func = ctrl_pckg::ALU_AND;
-                ctrl.alu_src1 = rf_src_a_data;
-                ctrl.alu_src2 = rf_src_b_data;
-                ctrl.set_flags = 1'b1;
-                end
-            ctrl_pckg::XOR: begin
-                ctrl.wb_en = 1'b1;
-                ctrl.wb_sel = ctrl_pckg::WB_SEL_ALU;
-                ctrl.wb_dest = rf_c_addr;
-                ctrl.alu_func = ctrl_pckg::ALU_XOR;
-                ctrl.alu_src1 = rf_src_a_data;
-                ctrl.alu_src2 = rf_src_b_data;
-                ctrl.set_flags = 1'b1;
-                end
-            ctrl_pckg::RSH: begin
-                ctrl.wb_en = 1'b1;
-                ctrl.wb_sel = ctrl_pckg::WB_SEL_ALU;
-                ctrl.wb_dest = rf_c_addr;
-                ctrl.alu_func = ctrl_pckg::ALU_RSH;
-                ctrl.alu_src1 = rf_src_a_data;
-                ctrl.alu_src2 = rf_src_b_data;
-                end
-            ctrl_pckg::LDI: begin
-                ctrl.wb_en = 1'b1;
-                ctrl.wb_sel = ctrl_pckg::WB_SEL_ALU;
-                ctrl.wb_dest = rf_a_addr;
-                ctrl.alu_func = ctrl_pckg::ALU_MVB;
-                ctrl.alu_src1 = rf_src_a_data;
-                ctrl.alu_src2 = i_inst[7:0];
-                end
-            ctrl_pckg::ADI: begin
-                ctrl.wb_en = 1'b1;
-                ctrl.wb_sel = ctrl_pckg::WB_SEL_ALU;
-                ctrl.wb_dest = rf_a_addr;
-                ctrl.alu_func = ctrl_pckg::ALU_ADD;
-                ctrl.alu_src1 = rf_src_a_data;
-                ctrl.alu_src2 = i_inst[7:0];
-                ctrl.set_flags = 1'b1;
-                end
-            ctrl_pckg::JMP: begin
-                ctrl.pc_jmp = 1'b1;
-                ctrl.brh_tgt = i_inst[9:0];
-                end
-            ctrl_pckg::BRH: begin
-                ctrl.pc_jmp = flags[i_inst[11]] ^^ i_inst[10];
-                ctrl.brh_tgt = i_inst[9:0];
-                end
-            ctrl_pckg::CAL: begin
-                ctrl.pc_jmp = 1'b1;
-                ctrl.cstack_en = 1'b1;
-                ctrl.cstack_mode = ctrl_pckg::CSTACK_PSH;
-                ctrl.brh_tgt = i_inst[9:0];
-                end
-            ctrl_pckg::RET: begin
-                ctrl.pc_jmp = 1'b1;
-                ctrl.cstack_en = 1'b1;
-                ctrl.cstack_mode = ctrl_pckg::CSTACK_POP;
-                ctrl.brh_tgt = cstack[cstack_ptr];
-                end
-            ctrl_pckg::LOD: begin
-                ctrl.wb_en = 1'b1;
-                ctrl.wb_sel = ctrl_pckg::WB_SEL_MEM;
-                ctrl.wb_dest = rf_b_addr;
-                ctrl.alu_func = ctrl_pckg::ALU_ADD;
-                ctrl.alu_src1 = rf_src_a_data;
-                ctrl.alu_src2 = {{4{i_inst[3]}}, i_inst[3:0]};
-                ctrl.mem_req = 1'b1;
-                ctrl.mem_rw = 1'b0;
-                end
-            ctrl_pckg::STR: begin
-                ctrl.alu_func = ctrl_pckg::ALU_ADD;
-                ctrl.alu_src1 = rf_src_a_data;
-                ctrl.alu_src2 = {{4{i_inst[3]}}, i_inst[3:0]};
-                ctrl.mem_req = 1'b1;
-                ctrl.mem_rw = 1'b1;
-                end
-            default: /**/;
-        endcase
-        if(i_sync_rst) ctrl = '0;
-    end
+    ctrl_pckg::ctrl_t ctrl; //Control lines and stuff
+    inst_decoder inst_decoder (
+        .i_inst            (i_inst),
+        .i_pc              (i_pc),
+        .i_rf_src_a_data   (rf_src_a_data),
+        .i_rf_src_b_data   (rf_src_b_data),
+        .i_flags           (flags),
+        .i_cstack_top_data (cstack_top_data),
+        .o_ctrl            (ctrl)
+    );
 
     //ALU & Flags
 
-    wire [7:0] alu_src1 = ctrl.alu_src1;
-    wire [7:0] alu_src2 = ctrl.alu_src2;
+    wire [7:0] alu_result;
 
-    logic       alu_carry;
-    logic [7:0] alu_result;
-    always_comb begin
-        case(ctrl.alu_func)
-            ctrl_pckg::ALU_ADD: {alu_carry, alu_result} = {1'b0, alu_src1} + {1'b0, alu_src2};
-            ctrl_pckg::ALU_SUB: {alu_carry, alu_result} = {1'b0, alu_src1} + {1'b0, ~alu_src2} + 1;
-            ctrl_pckg::ALU_NOR: {alu_carry, alu_result} = {1'b0, ~(alu_src1 | alu_src2)};
-            ctrl_pckg::ALU_AND: {alu_carry, alu_result} = {1'b0, alu_src1 & alu_src2};
-            ctrl_pckg::ALU_XOR: {alu_carry, alu_result} = {1'b0, alu_src1 ^ alu_src2};
-            ctrl_pckg::ALU_RSH: {alu_carry, alu_result} = {1'b0, alu_src1 >> 1};
-            ctrl_pckg::ALU_MVB: {alu_carry, alu_result} = {1'b0, alu_src2};
-            default: {alu_carry, alu_result} = 'x;
-        endcase
-    end
-
-    wire alu_zero = ~(|alu_result);
-
-    always_ff @(posedge i_clk) begin
-        if(i_clk_en && ctrl.set_flags) begin
-            flags <= {alu_carry, alu_zero};
-        end
-    end
+    alu_and_flags alu_and_flags (
+        .i_clk       (i_clk),
+        .i_clk_en    (i_clk_en),
+        .i_src1      (ctrl.alu_src1),
+        .i_src2      (ctrl.alu_src2),
+        .i_func      (ctrl.alu_func),
+        .o_result    (alu_result),
+        .i_set_flags (ctrl.set_flags),
+        .o_flags     (flags)
+    );
 
     //Call stack
 
-    always_ff @(posedge i_clk) begin
-        if(i_sync_rst) begin
-            cstack <= '{default:0};
-        end
-        if(i_clk_en && ctrl.cstack_en) begin
-            if(ctrl.cstack_mode == ctrl_pckg::CSTACK_POP) begin
-                cstack_ptr <= cstack_ptr - 1;
-            end else begin
-                cstack_ptr <= cstack_ptr + 1;
-                cstack[cstack_ptr + 1] <= i_pc + 1;
-            end
-        end
-    end
+    cstack cstack (
+        .i_clk             (i_clk),
+        .i_clk_en          (i_clk_en),
+        .i_sync_rst        (i_sync_rst),
+        .i_en              (ctrl.cstack_en),
+        .i_mode            (ctrl.cstack_mode),
+        .i_pc              (i_pc),
+        .o_cstack_top_data (cstack_top_data)
+    );
 
     //Writeback
 

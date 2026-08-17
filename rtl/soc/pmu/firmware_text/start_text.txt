@@ -1,9 +1,17 @@
-OWLPU shell v0.3
+SEM shell v1.0
 
-Press H for controls and help
-Press C for credits
+=== CONTROLS ===
+
+W-A-S-D: UP-LEFT-DOWN-RIGHT
+J-K:     A-B
+T-Y:     SELECT-START
+R:       RESET
+1-7:     Program select
+
+=== PROGRAMS ===
 
 GAMES:
+
 1 - Calculator
 2 - Tetris
 3 - Snake

@@ -29,7 +29,11 @@ module pmu #(
 
 );
 
-    logic [7:0] start_tex_rom [255:0];
+    localparam START_TEXT_SIZE = 274;
+    localparam ROM_PTRWIDTH = $clog2(START_TEXT_SIZE + 1);
+    
+
+    logic [7:0] start_tex_rom [START_TEXT_SIZE-1:0];
     reg [7:0] text_rom_buffer;
     initial begin
         if(DEBUG_MODE) begin
@@ -45,7 +49,7 @@ module pmu #(
         end
     end
 
-    reg [7:0] text_rom_ptr;
+    reg [ROM_PTRWIDTH-1:0] text_rom_ptr;
     
     typedef enum logic [1:0]{
         SETUP,
@@ -64,7 +68,7 @@ module pmu #(
             case(pmu_fsm)
                 SETUP: begin
                     if(!uart_trans_o_send_busy) text_rom_ptr <= text_rom_ptr + 1;
-                    if(text_rom_ptr == 255) pmu_fsm <= WAIT_FOR_INPUT;
+                    if(text_rom_ptr == (START_TEXT_SIZE + 1)) pmu_fsm <= WAIT_FOR_INPUT;
                     end
                 WAIT_FOR_INPUT: begin
                     if(data_rdy_notif && (raw_received_byte >= "1") && (raw_received_byte <= "7")) begin

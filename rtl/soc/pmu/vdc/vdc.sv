@@ -1,3 +1,5 @@
+//TODO: Make the thing look nicer by making a control lines struct package and modules for each thing.
+
 module vdc #(
     parameter bit DEBUG_MODE = 0,
     parameter bit FRAME_LOCK = 1
@@ -378,3 +380,4 @@ module vdc #(
     
 
 endmodule : vdc
+
