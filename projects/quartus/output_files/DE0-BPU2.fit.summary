@@ -1,11 +1,11 @@
-Fitter Status : Successful - Mon Aug 17 19:23:29 2026
+Fitter Status : Successful - Mon Aug 17 19:49:34 2026
 Quartus Prime Version : 21.1.0 Build 842 10/21/2021 SJ Lite Edition
 Revision Name : DE0-BPU2
 Top-level Entity Name : toplevel
 Family : Cyclone IV E
 Device : EP4CE22F17C6
 Timing Models : Final
-Total logic elements : 6,215 / 22,320 ( 28 % )
+Total logic elements : 6,228 / 22,320 ( 28 % )
     Total combinational functions : 6,101 / 22,320 ( 27 % )
     Dedicated logic registers : 2,769 / 22,320 ( 12 % )
 Total registers : 2769

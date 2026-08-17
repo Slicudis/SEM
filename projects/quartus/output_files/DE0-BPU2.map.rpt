@@ -1,5 +1,5 @@
 Analysis & Synthesis report for DE0-BPU2
-Mon Aug 17 19:22:07 2026
+Mon Aug 17 19:48:24 2026
 Quartus Prime Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
 
 
@@ -83,7 +83,7 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +------------------------------------+---------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Mon Aug 17 19:22:06 2026       ;
+; Analysis & Synthesis Status        ; Successful - Mon Aug 17 19:48:24 2026       ;
 ; Quartus Prime Version              ; 21.1.0 Build 842 10/21/2021 SJ Lite Edition ;
 ; Revision Name                      ; DE0-BPU2                                    ;
 ; Top-level Entity Name              ; toplevel                                    ;
@@ -215,6 +215,7 @@ https://fpgasoftware.intel.com/eula.
 +-----------------------------------------------------------------------------------+-----------------+-------------------------------------------------------+--------------------------------------------------------------------------------------------------------+---------+
 ; File Name with User-Entered Path                                                  ; Used in Netlist ; File Type                                             ; File Name with Absolute Path                                                                           ; Library ;
 +-----------------------------------------------------------------------------------+-----------------+-------------------------------------------------------+--------------------------------------------------------------------------------------------------------+---------+
+; ../../rtl/soc/pmu/vdc/vram.sv                                                     ; yes             ; User SystemVerilog HDL File                           ; E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vram.sv                                     ;         ;
 ; ../../rtl/soc/pmu/vdc/char_display.sv                                             ; yes             ; User SystemVerilog HDL File                           ; E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/char_display.sv                             ;         ;
 ; ../../rtl/soc/pmu/vdc/num_display.sv                                              ; yes             ; User SystemVerilog HDL File                           ; E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/num_display.sv                              ;         ;
 ; ../../rtl/soc/pmu/vdc/vdc_fsm.sv                                                  ; yes             ; User SystemVerilog HDL File                           ; E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc_fsm.sv                                  ;         ;
@@ -355,10 +356,11 @@ https://fpgasoftware.intel.com/eula.
 ;          |controller_driver:controller_driver|            ; 233 (64)            ; 126 (39)                  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|controller_driver:controller_driver                                             ; controller_driver    ; work         ;
 ;             |uart_receiver_nofifo:uart_receiver_instance| ; 169 (169)           ; 87 (87)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance ; uart_receiver_nofifo ; work         ;
 ;          |uart_transmitter:uart_transmitter|              ; 130 (130)           ; 45 (45)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|uart_transmitter:uart_transmitter                                               ; uart_transmitter     ; work         ;
-;          |vdc:vdc_instance|                               ; 4869 (4646)         ; 2251 (2080)               ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance                                                                ; vdc                  ; work         ;
-;             |char_display:char_display_instance|          ; 119 (119)           ; 144 (144)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance                             ; char_display         ; work         ;
+;          |vdc:vdc_instance|                               ; 4869 (736)          ; 2251 (21)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance                                                                ; vdc                  ; work         ;
+;             |char_display:char_display|                   ; 119 (119)           ; 144 (144)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display                                      ; char_display         ; work         ;
 ;             |num_display:num_display|                     ; 76 (76)             ; 22 (22)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display                                        ; num_display          ; work         ;
 ;             |vdc_fsm:vdc_fsm|                             ; 28 (28)             ; 5 (5)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|vdc_fsm:vdc_fsm                                                ; vdc_fsm              ; work         ;
+;             |vram:vram|                                   ; 3910 (3910)         ; 2059 (2059)               ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|vram:vram                                                      ; vram                 ; work         ;
 +-----------------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------------+----------------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
@@ -423,40 +425,40 @@ Encoding Type:  One-Hot
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[1][2]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][4] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[1][6]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][4] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[2][6]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][4] ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[3][6]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][4] ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[1][5]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][5] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[2][5]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][5] ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[1][3]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][7] ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[1][7]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][7] ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[3][5]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][5] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[2][7]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][7] ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[3][7]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][7] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[2][4]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[1][4] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[3][4]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[1][4] ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[3][5]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[1][5] ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[3][7]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[1][7] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][7]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][4] ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][3]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][0] ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[3][6]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][4] ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[1][3]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][4] ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[1][7]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][4] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[1][4]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][5] ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[1][5]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][5] ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][3]                              ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][0] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[0][4]                              ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[0][7]                   ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[1][7]                   ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[2][7]                   ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[3][7]                   ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[4][7]                   ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[5][7]                   ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[6][7]                   ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[7][7]                   ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[8][7]                   ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[9][7]                   ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[0][7]                  ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[1][7]                  ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[2][7]                  ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[3][7]                  ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[4][7]                  ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[5][7]                  ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[6][7]                  ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[7][7]                  ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[8][7]                  ; Stuck at GND due to stuck port data_in                                                          ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[9][7]                  ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[0][7]                            ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[1][7]                            ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[2][7]                            ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[3][7]                            ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[4][7]                            ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[5][7]                            ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[6][7]                            ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[7][7]                            ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[8][7]                            ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[9][7]                            ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[0][7]                           ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[1][7]                           ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[2][7]                           ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[3][7]                           ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[4][7]                           ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[5][7]                           ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[6][7]                           ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[7][7]                           ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[8][7]                           ; Stuck at GND due to stuck port data_in                                                          ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[9][7]                           ; Stuck at GND due to stuck port data_in                                                          ;
 ; soc:soc_instance|cpu:cpu|backend:backend|cstack:cstack|cstack[0][0]                                              ; Stuck at GND due to stuck port data_in                                                          ;
 ; soc:soc_instance|cpu:cpu|backend:backend|cstack:cstack|cstack[0][1]                                              ; Stuck at GND due to stuck port data_in                                                          ;
 ; soc:soc_instance|cpu:cpu|backend:backend|cstack:cstack|cstack[0][2]                                              ; Stuck at GND due to stuck port data_in                                                          ;
@@ -475,32 +477,32 @@ Encoding Type:  One-Hot
 +------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------------------------------+
 
 
-+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
-; Removed Registers Triggering Further Register Optimizations                                                                                                                                                                  ;
-+------------------------------------------------------------------------------------------------+---------------------------+-------------------------------------------------------------------------------------------------+
-; Register name                                                                                  ; Reason for Removal        ; Registers Removed due to This Register                                                          ;
-+------------------------------------------------------------------------------------------------+---------------------------+-------------------------------------------------------------------------------------------------+
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[0][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[0][7] ;
-;                                                                                                ; due to stuck port data_in ;                                                                                                 ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[1][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[1][7] ;
-;                                                                                                ; due to stuck port data_in ;                                                                                                 ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[2][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[2][7] ;
-;                                                                                                ; due to stuck port data_in ;                                                                                                 ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[3][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[3][7] ;
-;                                                                                                ; due to stuck port data_in ;                                                                                                 ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[4][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[4][7] ;
-;                                                                                                ; due to stuck port data_in ;                                                                                                 ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[5][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[5][7] ;
-;                                                                                                ; due to stuck port data_in ;                                                                                                 ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[6][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[6][7] ;
-;                                                                                                ; due to stuck port data_in ;                                                                                                 ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[7][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[7][7] ;
-;                                                                                                ; due to stuck port data_in ;                                                                                                 ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[8][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[8][7] ;
-;                                                                                                ; due to stuck port data_in ;                                                                                                 ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[9][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[9][7] ;
-;                                                                                                ; due to stuck port data_in ;                                                                                                 ;
-+------------------------------------------------------------------------------------------------+---------------------------+-------------------------------------------------------------------------------------------------+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Removed Registers Triggering Further Register Optimizations                                                                                                                                                ;
++---------------------------------------------------------------------------------------+---------------------------+----------------------------------------------------------------------------------------+
+; Register name                                                                         ; Reason for Removal        ; Registers Removed due to This Register                                                 ;
++---------------------------------------------------------------------------------------+---------------------------+----------------------------------------------------------------------------------------+
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[0][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[0][7] ;
+;                                                                                       ; due to stuck port data_in ;                                                                                        ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[1][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[1][7] ;
+;                                                                                       ; due to stuck port data_in ;                                                                                        ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[2][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[2][7] ;
+;                                                                                       ; due to stuck port data_in ;                                                                                        ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[3][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[3][7] ;
+;                                                                                       ; due to stuck port data_in ;                                                                                        ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[4][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[4][7] ;
+;                                                                                       ; due to stuck port data_in ;                                                                                        ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[5][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[5][7] ;
+;                                                                                       ; due to stuck port data_in ;                                                                                        ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[6][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[6][7] ;
+;                                                                                       ; due to stuck port data_in ;                                                                                        ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[7][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[7][7] ;
+;                                                                                       ; due to stuck port data_in ;                                                                                        ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[8][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[8][7] ;
+;                                                                                       ; due to stuck port data_in ;                                                                                        ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[9][7] ; Stuck at GND              ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[9][7] ;
+;                                                                                       ; due to stuck port data_in ;                                                                                        ;
++---------------------------------------------------------------------------------------+---------------------------+----------------------------------------------------------------------------------------+
 
 
 +------------------------------------------------------+
@@ -573,11 +575,11 @@ Encoding Type:  One-Hot
 ; 3:1                ; 10 bits   ; 20 LEs        ; 10 LEs               ; 10 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu|backend:backend|cstack:cstack|cstack[8][5]                                                              ;
 ; 3:1                ; 9 bits    ; 18 LEs        ; 9 LEs                ; 9 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|text_rom_ptr[5]                                                                                         ;
 ; 3:1                ; 2 bits    ; 4 LEs         ; 2 LEs                ; 2 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|uart_transmitter:uart_transmitter|shift_reg[0]                                                          ;
-; 3:1                ; 1024 bits ; 2048 LEs      ; 1024 LEs             ; 1024 LEs               ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|vram[30][13]                                                                           ;
-; 3:1                ; 70 bits   ; 140 LEs       ; 70 LEs               ; 70 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_display[1][2]                                  ;
+; 3:1                ; 1024 bits ; 2048 LEs      ; 1024 LEs             ; 1024 LEs               ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|vram:vram|vram[30][13]                                                                 ;
+; 3:1                ; 70 bits   ; 140 LEs       ; 70 LEs               ; 70 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_display[1][2]                                           ;
 ; 3:1                ; 11 bits   ; 22 LEs        ; 11 LEs               ; 11 LEs                 ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu|pc[3]                                                                                                   ;
-; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|u_vram_buffer_x[1]                                                                     ;
-; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|u_vram_buffer_y[1]                                                                     ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|vram:vram|u_vram_buffer_x[1]                                                           ;
+; 3:1                ; 5 bits    ; 10 LEs        ; 5 LEs                ; 5 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|vram:vram|u_vram_buffer_y[1]                                                           ;
 ; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu|backend:backend|regfile[0][2]                                                                           ;
 ; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu|backend:backend|regfile[1][2]                                                                           ;
 ; 3:1                ; 8 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu|backend:backend|regfile[2][7]                                                                           ;
@@ -597,18 +599,18 @@ Encoding Type:  One-Hot
 ; 4:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|printer_x_ptr[2]                                                                       ;
 ; 4:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|printer_y_ptr[0]                                                                       ;
 ; 4:1                ; 11 bits   ; 22 LEs        ; 11 LEs               ; 11 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_display[1][0]                                              ;
-; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer_ptr[3]                                  ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer_ptr[3]                                           ;
 ; 5:1                ; 32 bits   ; 96 LEs        ; 32 LEs               ; 64 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|uart_transmitter:uart_transmitter|clk_div_cntr[16]                                                      ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[0][2]                                   ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[1][0]                                   ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[2][0]                                   ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[3][4]                                   ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[4][6]                                   ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[5][2]                                   ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[6][1]                                   ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[7][6]                                   ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[8][3]                                   ;
-; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance|char_buffer[9][5]                                   ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[0][2]                                            ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[1][0]                                            ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[2][0]                                            ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[3][4]                                            ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[4][6]                                            ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[5][2]                                            ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[6][1]                                            ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[7][6]                                            ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[8][3]                                            ;
+; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display|char_buffer[9][5]                                            ;
 ; 5:1                ; 8 bits    ; 24 LEs        ; 8 LEs                ; 16 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display|num_disp_val[7]                                                ;
 ; 5:1                ; 32 bits   ; 96 LEs        ; 32 LEs               ; 64 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|controller_driver:controller_driver|auto_rst_timer[14]                                                  ;
 ; 5:1                ; 7 bits    ; 21 LEs        ; 7 LEs                ; 14 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|controller_driver:controller_driver|rec_data_buffer[0]                                                  ;
@@ -1900,7 +1902,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:45     ;
+; Top            ; 00:00:42     ;
 +----------------+--------------+
 
 
@@ -1910,10 +1912,12 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
-    Info: Processing started: Mon Aug 17 19:20:56 2026
+    Info: Processing started: Mon Aug 17 19:47:20 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off DE0-BPU2 -c DE0-BPU2
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file /programacion/projects/hardware/de0-bpu2/rtl/soc/pmu/vdc/vram.sv
+    Info (12023): Found entity 1: vram File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vram.sv Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file /programacion/projects/hardware/de0-bpu2/rtl/soc/pmu/vdc/char_display.sv
     Info (12023): Found entity 1: char_display File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/char_display.sv Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file /programacion/projects/hardware/de0-bpu2/rtl/soc/pmu/vdc/num_display.sv
@@ -2039,12 +2043,13 @@ Warning (10230): Verilog HDL assignment warning at uart_receiver_nofifo.sv(102):
 Warning (10230): Verilog HDL assignment warning at uart_receiver_nofifo.sv(121): truncated value with size 32 to match size of target (2) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/uart/uart_receiver_nofifo.sv Line: 121
 Warning (10230): Verilog HDL assignment warning at uart_receiver_nofifo.sv(127): truncated value with size 32 to match size of target (3) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/uart/uart_receiver_nofifo.sv Line: 127
 Info (12128): Elaborating entity "vdc" for hierarchy "soc:soc_instance|pmu:pmu|vdc:vdc_instance" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/pmu.sv Line: 130
-Warning (10230): Verilog HDL assignment warning at vdc.sv(153): truncated value with size 32 to match size of target (6) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 153
-Warning (10230): Verilog HDL assignment warning at vdc.sv(154): truncated value with size 32 to match size of target (6) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 154
+Warning (10230): Verilog HDL assignment warning at vdc.sv(115): truncated value with size 32 to match size of target (6) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 115
+Warning (10230): Verilog HDL assignment warning at vdc.sv(116): truncated value with size 32 to match size of target (6) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 116
 Info (12128): Elaborating entity "vdc_fsm" for hierarchy "soc:soc_instance|pmu:pmu|vdc:vdc_instance|vdc_fsm:vdc_fsm" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 41
-Info (12128): Elaborating entity "char_display" for hierarchy "soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display_instance" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 124
+Info (12128): Elaborating entity "vram" for hierarchy "soc:soc_instance|pmu:pmu|vdc:vdc_instance|vram:vram" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 71
+Info (12128): Elaborating entity "char_display" for hierarchy "soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_display:char_display" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 86
 Warning (10230): Verilog HDL assignment warning at char_display.sv(28): truncated value with size 32 to match size of target (4) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/char_display.sv Line: 28
-Info (12128): Elaborating entity "num_display" for hierarchy "soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 140
+Info (12128): Elaborating entity "num_display" for hierarchy "soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display:num_display" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 102
 Info (12128): Elaborating entity "uart_transmitter" for hierarchy "soc:soc_instance|pmu:pmu|uart_transmitter:uart_transmitter" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/pmu.sv Line: 143
 Info (12128): Elaborating entity "mmio_manager" for hierarchy "soc:soc_instance|mmio_manager:mmio_manager" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/soc.sv Line: 69
 Warning (10230): Verilog HDL assignment warning at mmio_manager.sv(55): truncated value with size 32 to match size of target (8) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/mmio_manager.sv Line: 55
@@ -2352,10 +2357,10 @@ Info (21057): Implemented 6460 device resources after synthesis - the final reso
     Info (21064): Implemented 128 RAM segments
     Info (21065): Implemented 1 PLLs
 Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 49 warnings
-    Info: Peak virtual memory: 4930 megabytes
-    Info: Processing ended: Mon Aug 17 19:22:07 2026
-    Info: Elapsed time: 00:01:11
-    Info: Total CPU time (on all processors): 00:01:34
+    Info: Peak virtual memory: 4940 megabytes
+    Info: Processing ended: Mon Aug 17 19:48:24 2026
+    Info: Elapsed time: 00:01:04
+    Info: Total CPU time (on all processors): 00:01:25
 
 
 +------------------------------------------+
