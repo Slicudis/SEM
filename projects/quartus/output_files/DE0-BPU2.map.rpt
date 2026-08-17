@@ -1,5 +1,5 @@
 Analysis & Synthesis report for DE0-BPU2
-Mon Aug 17 17:36:13 2026
+Mon Aug 17 18:43:17 2026
 Quartus Prime Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
 
 
@@ -23,7 +23,7 @@ Quartus Prime Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
  15. Inverted Register Statistics
  16. Registers Packed Into Inferred Megafunctions
  17. Multiplexer Restructuring Statistics (Restructuring Performed)
- 18. Source assignments for soc:soc_instance|pmu:pmu|altsyncram:start_tex_rom_rtl_0|altsyncram_h771:auto_generated
+ 18. Source assignments for soc:soc_instance|pmu:pmu|altsyncram:start_tex_rom_rtl_0|altsyncram_j771:auto_generated
  19. Source assignments for soc:soc_instance|inst_rom:inst_rom|altsyncram:calc_rom_rtl_0|altsyncram_8o91:auto_generated
  20. Source assignments for soc:soc_instance|inst_rom:inst_rom|altsyncram:tetris_rom_rtl_0|altsyncram_9o91:auto_generated
  21. Source assignments for soc:soc_instance|inst_rom:inst_rom|altsyncram:snake_rom_rtl_0|altsyncram_ao91:auto_generated
@@ -53,10 +53,11 @@ Quartus Prime Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
  45. Parameter Settings for Inferred Entity Instance: soc:soc_instance|mmio_manager:mmio_manager|altsyncram:dmem_rtl_0
  46. altpll Parameter Settings by Entity Instance
  47. altsyncram Parameter Settings by Entity Instance
- 48. Post-Synthesis Netlist Statistics for Top Partition
- 49. Elapsed Time Per Partition
- 50. Analysis & Synthesis Messages
- 51. Analysis & Synthesis Suppressed Messages
+ 48. Port Connectivity Checks: "soc:soc_instance|pmu:pmu|vdc:vdc_instance|vdc_fsm:vdc_finite_state_machine"
+ 49. Post-Synthesis Netlist Statistics for Top Partition
+ 50. Elapsed Time Per Partition
+ 51. Analysis & Synthesis Messages
+ 52. Analysis & Synthesis Suppressed Messages
 
 
 
@@ -83,18 +84,18 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +------------------------------------+---------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Mon Aug 17 17:36:12 2026       ;
+; Analysis & Synthesis Status        ; Successful - Mon Aug 17 18:43:17 2026       ;
 ; Quartus Prime Version              ; 21.1.0 Build 842 10/21/2021 SJ Lite Edition ;
 ; Revision Name                      ; DE0-BPU2                                    ;
 ; Top-level Entity Name              ; toplevel                                    ;
 ; Family                             ; Cyclone IV E                                ;
-; Total logic elements               ; 6,287                                       ;
-;     Total combinational functions  ; 6,091                                       ;
-;     Dedicated logic registers      ; 2,769                                       ;
-; Total registers                    ; 2769                                        ;
+; Total logic elements               ; 6,283                                       ;
+;     Total combinational functions  ; 6,087                                       ;
+;     Dedicated logic registers      ; 2,768                                       ;
+; Total registers                    ; 2768                                        ;
 ; Total pins                         ; 4                                           ;
 ; Total virtual pins                 ; 0                                           ;
-; Total memory bits                  ; 118,912                                     ;
+; Total memory bits                  ; 118,928                                     ;
 ; Embedded Multiplier 9-bit elements ; 0                                           ;
 ; Total PLLs                         ; 1                                           ;
 +------------------------------------+---------------------------------------------+
@@ -215,6 +216,8 @@ https://fpgasoftware.intel.com/eula.
 +-----------------------------------------------------------------------------------+-----------------+-------------------------------------------------------+--------------------------------------------------------------------------------------------------------+---------+
 ; File Name with User-Entered Path                                                  ; Used in Netlist ; File Type                                             ; File Name with Absolute Path                                                                           ; Library ;
 +-----------------------------------------------------------------------------------+-----------------+-------------------------------------------------------+--------------------------------------------------------------------------------------------------------+---------+
+; ../../rtl/soc/pmu/vdc/vdc_fsm.sv                                                  ; yes             ; User SystemVerilog HDL File                           ; E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc_fsm.sv                                  ;         ;
+; ../../rtl/soc/pmu/vdc/vdc_ctrl_pckg.sv                                            ; yes             ; User SystemVerilog HDL File                           ; E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc_ctrl_pckg.sv                            ;         ;
 ; ../../rtl/soc/cpu/backend/inst_decoder.sv                                         ; yes             ; User SystemVerilog HDL File                           ; E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/cpu/backend/inst_decoder.sv                         ;         ;
 ; ../../rtl/soc/cpu/backend/cstack.sv                                               ; yes             ; User SystemVerilog HDL File                           ; E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/cpu/backend/cstack.sv                               ;         ;
 ; ../../rtl/soc/cpu/backend/alu_and_flags.sv                                        ; yes             ; User SystemVerilog HDL File                           ; E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/cpu/backend/alu_and_flags.sv                        ;         ;
@@ -256,7 +259,7 @@ https://fpgasoftware.intel.com/eula.
 ; altrom.inc                                                                        ; yes             ; Megafunction                                          ; c:/intelfpga_lite/21.1/quartus/libraries/megafunctions/altrom.inc                                      ;         ;
 ; altram.inc                                                                        ; yes             ; Megafunction                                          ; c:/intelfpga_lite/21.1/quartus/libraries/megafunctions/altram.inc                                      ;         ;
 ; altdpram.inc                                                                      ; yes             ; Megafunction                                          ; c:/intelfpga_lite/21.1/quartus/libraries/megafunctions/altdpram.inc                                    ;         ;
-; db/altsyncram_h771.tdf                                                            ; yes             ; Auto-Generated Megafunction                           ; E:/Programacion/Projects/Hardware/DE0-BPU2/projects/quartus/db/altsyncram_h771.tdf                     ;         ;
+; db/altsyncram_j771.tdf                                                            ; yes             ; Auto-Generated Megafunction                           ; E:/Programacion/Projects/Hardware/DE0-BPU2/projects/quartus/db/altsyncram_j771.tdf                     ;         ;
 ; db/DE0-BPU2.ram0_pmu_5cc91689.hdl.mif                                             ; yes             ; Auto-Generated Auto-Found Memory Initialization File  ; E:/Programacion/Projects/Hardware/DE0-BPU2/projects/quartus/db/DE0-BPU2.ram0_pmu_5cc91689.hdl.mif      ;         ;
 ; db/altsyncram_8o91.tdf                                                            ; yes             ; Auto-Generated Megafunction                           ; E:/Programacion/Projects/Hardware/DE0-BPU2/projects/quartus/db/altsyncram_8o91.tdf                     ;         ;
 ; db/de0-bpu2.ram0_inst_rom_9e8643c4.hdl.mif                                        ; yes             ; Auto-Generated Auto-Found Memory Initialization File  ; E:/Programacion/Projects/Hardware/DE0-BPU2/projects/quartus/db/de0-bpu2.ram0_inst_rom_9e8643c4.hdl.mif ;         ;
@@ -281,24 +284,24 @@ https://fpgasoftware.intel.com/eula.
 +---------------------------------------------+--------------------------------------------------------------------------------------------+
 ; Resource                                    ; Usage                                                                                      ;
 +---------------------------------------------+--------------------------------------------------------------------------------------------+
-; Estimated Total logic elements              ; 6,287                                                                                      ;
+; Estimated Total logic elements              ; 6,283                                                                                      ;
 ;                                             ;                                                                                            ;
-; Total combinational functions               ; 6091                                                                                       ;
+; Total combinational functions               ; 6087                                                                                       ;
 ; Logic element usage by number of LUT inputs ;                                                                                            ;
-;     -- 4 input functions                    ; 5418                                                                                       ;
-;     -- 3 input functions                    ; 215                                                                                        ;
-;     -- <=2 input functions                  ; 458                                                                                        ;
+;     -- 4 input functions                    ; 5400                                                                                       ;
+;     -- 3 input functions                    ; 218                                                                                        ;
+;     -- <=2 input functions                  ; 469                                                                                        ;
 ;                                             ;                                                                                            ;
 ; Logic elements by mode                      ;                                                                                            ;
-;     -- normal mode                          ; 5917                                                                                       ;
-;     -- arithmetic mode                      ; 174                                                                                        ;
+;     -- normal mode                          ; 5920                                                                                       ;
+;     -- arithmetic mode                      ; 167                                                                                        ;
 ;                                             ;                                                                                            ;
-; Total registers                             ; 2769                                                                                       ;
-;     -- Dedicated logic registers            ; 2769                                                                                       ;
+; Total registers                             ; 2768                                                                                       ;
+;     -- Dedicated logic registers            ; 2768                                                                                       ;
 ;     -- I/O registers                        ; 0                                                                                          ;
 ;                                             ;                                                                                            ;
 ; I/O pins                                    ; 4                                                                                          ;
-; Total memory bits                           ; 118912                                                                                     ;
+; Total memory bits                           ; 118928                                                                                     ;
 ;                                             ;                                                                                            ;
 ; Embedded Multiplier 9-bit elements          ; 0                                                                                          ;
 ;                                             ;                                                                                            ;
@@ -307,7 +310,7 @@ https://fpgasoftware.intel.com/eula.
 ;                                             ;                                                                                            ;
 ; Maximum fan-out node                        ; pll80mhz:pll_80mhz|altpll:altpll_component|pll80mhz_altpll:auto_generated|wire_pll1_clk[0] ;
 ; Maximum fan-out                             ; 2933                                                                                       ;
-; Total fan-out                               ; 34297                                                                                      ;
+; Total fan-out                               ; 34254                                                                                      ;
 ; Average fan-out                             ; 3.81                                                                                       ;
 +---------------------------------------------+--------------------------------------------------------------------------------------------+
 
@@ -317,16 +320,16 @@ https://fpgasoftware.intel.com/eula.
 +-----------------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------------+----------------------+--------------+
 ; Compilation Hierarchy Node                                ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                ; Entity Name          ; Library Name ;
 +-----------------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------------+----------------------+--------------+
-; |toplevel                                                 ; 6091 (2)            ; 2769 (3)                  ; 118912      ; 0            ; 0       ; 0         ; 4    ; 0            ; |toplevel                                                                                                          ; toplevel             ; work         ;
+; |toplevel                                                 ; 6087 (2)            ; 2768 (3)                  ; 118928      ; 0            ; 0       ; 0         ; 4    ; 0            ; |toplevel                                                                                                          ; toplevel             ; work         ;
 ;    |pll80mhz:pll_80mhz|                                   ; 0 (0)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|pll80mhz:pll_80mhz                                                                                       ; pll80mhz             ; work         ;
 ;       |altpll:altpll_component|                           ; 0 (0)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|pll80mhz:pll_80mhz|altpll:altpll_component                                                               ; altpll               ; work         ;
 ;          |pll80mhz_altpll:auto_generated|                 ; 0 (0)               ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|pll80mhz:pll_80mhz|altpll:altpll_component|pll80mhz_altpll:auto_generated                                ; pll80mhz_altpll      ; work         ;
-;    |soc:soc_instance|                                     ; 6089 (2)            ; 2766 (0)                  ; 118912      ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance                                                                                         ; soc                  ; work         ;
-;       |cpu:cpu|                                           ; 711 (165)           ; 308 (10)                  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|cpu:cpu                                                                                 ; cpu                  ; work         ;
-;          |backend:backend|                                ; 546 (153)           ; 298 (142)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|cpu:cpu|backend:backend                                                                 ; backend              ; work         ;
-;             |alu_and_flags:alu_and_flags|                 ; 70 (70)             ; 2 (2)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|cpu:cpu|backend:backend|alu_and_flags:alu_and_flags                                     ; alu_and_flags        ; work         ;
+;    |soc:soc_instance|                                     ; 6085 (2)            ; 2765 (0)                  ; 118928      ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance                                                                                         ; soc                  ; work         ;
+;       |cpu:cpu|                                           ; 717 (163)           ; 308 (10)                  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|cpu:cpu                                                                                 ; cpu                  ; work         ;
+;          |backend:backend|                                ; 554 (155)           ; 298 (142)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|cpu:cpu|backend:backend                                                                 ; backend              ; work         ;
+;             |alu_and_flags:alu_and_flags|                 ; 73 (73)             ; 2 (2)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|cpu:cpu|backend:backend|alu_and_flags:alu_and_flags                                     ; alu_and_flags        ; work         ;
 ;             |cstack:cstack|                               ; 190 (190)           ; 154 (154)                 ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|cpu:cpu|backend:backend|cstack:cstack                                                   ; cstack               ; work         ;
-;             |inst_decoder:inst_decoder|                   ; 133 (133)           ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|cpu:cpu|backend:backend|inst_decoder:inst_decoder                                       ; inst_decoder         ; work         ;
+;             |inst_decoder:inst_decoder|                   ; 136 (136)           ; 0 (0)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|cpu:cpu|backend:backend|inst_decoder:inst_decoder                                       ; inst_decoder         ; work         ;
 ;       |inst_rom:inst_rom|                                 ; 66 (66)             ; 0 (0)                     ; 114688      ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|inst_rom:inst_rom                                                                       ; inst_rom             ; work         ;
 ;          |altsyncram:calc_rom_rtl_0|                      ; 0 (0)               ; 0 (0)                     ; 16384       ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|inst_rom:inst_rom|altsyncram:calc_rom_rtl_0                                             ; altsyncram           ; work         ;
 ;             |altsyncram_8o91:auto_generated|              ; 0 (0)               ; 0 (0)                     ; 16384       ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|inst_rom:inst_rom|altsyncram:calc_rom_rtl_0|altsyncram_8o91:auto_generated              ; altsyncram_8o91      ; work         ;
@@ -342,16 +345,17 @@ https://fpgasoftware.intel.com/eula.
 ;             |altsyncram_ao91:auto_generated|              ; 0 (0)               ; 0 (0)                     ; 16384       ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|inst_rom:inst_rom|altsyncram:snake_rom_rtl_0|altsyncram_ao91:auto_generated             ; altsyncram_ao91      ; work         ;
 ;          |altsyncram:tetris_rom_rtl_0|                    ; 0 (0)               ; 0 (0)                     ; 16384       ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|inst_rom:inst_rom|altsyncram:tetris_rom_rtl_0                                           ; altsyncram           ; work         ;
 ;             |altsyncram_9o91:auto_generated|              ; 0 (0)               ; 0 (0)                     ; 16384       ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|inst_rom:inst_rom|altsyncram:tetris_rom_rtl_0|altsyncram_9o91:auto_generated            ; altsyncram_9o91      ; work         ;
-;       |mmio_manager:mmio_manager|                         ; 50 (50)             ; 19 (19)                   ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|mmio_manager:mmio_manager                                                               ; mmio_manager         ; work         ;
+;       |mmio_manager:mmio_manager|                         ; 49 (49)             ; 19 (19)                   ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|mmio_manager:mmio_manager                                                               ; mmio_manager         ; work         ;
 ;          |altsyncram:dmem_rtl_0|                          ; 0 (0)               ; 0 (0)                     ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|mmio_manager:mmio_manager|altsyncram:dmem_rtl_0                                         ; altsyncram           ; work         ;
 ;             |altsyncram_tlf1:auto_generated|              ; 0 (0)               ; 0 (0)                     ; 2048        ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|mmio_manager:mmio_manager|altsyncram:dmem_rtl_0|altsyncram_tlf1:auto_generated          ; altsyncram_tlf1      ; work         ;
-;       |pmu:pmu|                                           ; 5260 (33)           ; 2439 (17)                 ; 2176        ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu                                                                                 ; pmu                  ; work         ;
-;          |altsyncram:start_tex_rom_rtl_0|                 ; 0 (0)               ; 0 (0)                     ; 2176        ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|altsyncram:start_tex_rom_rtl_0                                                  ; altsyncram           ; work         ;
-;             |altsyncram_h771:auto_generated|              ; 0 (0)               ; 0 (0)                     ; 2176        ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|altsyncram:start_tex_rom_rtl_0|altsyncram_h771:auto_generated                   ; altsyncram_h771      ; work         ;
+;       |pmu:pmu|                                           ; 5251 (33)           ; 2438 (17)                 ; 2192        ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu                                                                                 ; pmu                  ; work         ;
+;          |altsyncram:start_tex_rom_rtl_0|                 ; 0 (0)               ; 0 (0)                     ; 2192        ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|altsyncram:start_tex_rom_rtl_0                                                  ; altsyncram           ; work         ;
+;             |altsyncram_j771:auto_generated|              ; 0 (0)               ; 0 (0)                     ; 2192        ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|altsyncram:start_tex_rom_rtl_0|altsyncram_j771:auto_generated                   ; altsyncram_j771      ; work         ;
 ;          |controller_driver:controller_driver|            ; 233 (64)            ; 126 (39)                  ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|controller_driver:controller_driver                                             ; controller_driver    ; work         ;
 ;             |uart_receiver_nofifo:uart_receiver_instance| ; 169 (169)           ; 87 (87)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance ; uart_receiver_nofifo ; work         ;
-;          |uart_transmitter:uart_transmitter|              ; 129 (129)           ; 45 (45)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|uart_transmitter:uart_transmitter                                               ; uart_transmitter     ; work         ;
-;          |vdc:vdc_instance|                               ; 4865 (4865)         ; 2251 (2251)               ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance                                                                ; vdc                  ; work         ;
+;          |uart_transmitter:uart_transmitter|              ; 130 (130)           ; 45 (45)                   ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|uart_transmitter:uart_transmitter                                               ; uart_transmitter     ; work         ;
+;          |vdc:vdc_instance|                               ; 4855 (4826)         ; 2250 (2245)               ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance                                                                ; vdc                  ; work         ;
+;             |vdc_fsm:vdc_finite_state_machine|            ; 29 (29)             ; 5 (5)                     ; 0           ; 0            ; 0       ; 0         ; 0    ; 0            ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|vdc_fsm:vdc_finite_state_machine                               ; vdc_fsm              ; work         ;
 +-----------------------------------------------------------+---------------------+---------------------------+-------------+--------------+---------+-----------+------+--------------+--------------------------------------------------------------------------------------------------------------------+----------------------+--------------+
 Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
 
@@ -369,7 +373,7 @@ Note: For table entries with two numbers listed, the numbers in parentheses indi
 ; soc:soc_instance|inst_rom:inst_rom|altsyncram:snake_rom_rtl_0|altsyncram_ao91:auto_generated|ALTSYNCRAM    ; M9K  ; ROM              ; 1024         ; 16           ; --           ; --           ; 16384 ; db/DE0-BPU2.ram2_inst_rom_9e8643c4.hdl.mif ;
 ; soc:soc_instance|inst_rom:inst_rom|altsyncram:tetris_rom_rtl_0|altsyncram_9o91:auto_generated|ALTSYNCRAM   ; M9K  ; ROM              ; 1024         ; 16           ; --           ; --           ; 16384 ; db/DE0-BPU2.ram1_inst_rom_9e8643c4.hdl.mif ;
 ; soc:soc_instance|mmio_manager:mmio_manager|altsyncram:dmem_rtl_0|altsyncram_tlf1:auto_generated|ALTSYNCRAM ; M9K  ; Simple Dual Port ; 256          ; 8            ; 256          ; 8            ; 2048  ; None                                       ;
-; soc:soc_instance|pmu:pmu|altsyncram:start_tex_rom_rtl_0|altsyncram_h771:auto_generated|ALTSYNCRAM          ; AUTO ; ROM              ; 272          ; 8            ; --           ; --           ; 2176  ; db/DE0-BPU2.ram0_pmu_5cc91689.hdl.mif      ;
+; soc:soc_instance|pmu:pmu|altsyncram:start_tex_rom_rtl_0|altsyncram_j771:auto_generated|ALTSYNCRAM          ; AUTO ; ROM              ; 274          ; 8            ; --           ; --           ; 2192  ; db/DE0-BPU2.ram0_pmu_5cc91689.hdl.mif      ;
 +------------------------------------------------------------------------------------------------------------+------+------------------+--------------+--------------+--------------+--------------+-------+--------------------------------------------+
 
 
@@ -412,23 +416,23 @@ Encoding Type:  One-Hot
 +------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------+
 ; Register name                                                                                                    ; Reason for Removal                                                      ;
 +------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------+
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][6]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][4] ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[1][2]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][4] ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[1][6]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][4] ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[2][6]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][4] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[1][5]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][5] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[2][5]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][5] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[3][5]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][5] ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[1][6]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][6] ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[2][6]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][6] ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[3][6]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][6] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[1][3]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][7] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[1][7]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][7] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[2][7]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][7] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[3][7]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][7] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[2][4]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[1][4] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[3][4]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[1][4] ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][7]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][4] ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[3][6]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][4] ;
-; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][3]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][0] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[1][4]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][5] ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][3]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][0] ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][6]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][4] ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][7]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][4] ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[1][2]                                                      ; Merged with soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][4] ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][4]                                                      ; Stuck at GND due to stuck port data_in                                  ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_buffer[0][7]                                                      ; Stuck at GND due to stuck port data_in                                  ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|char_buffer[1][7]                                                      ; Stuck at GND due to stuck port data_in                                  ;
@@ -462,9 +466,10 @@ Encoding Type:  One-Hot
 ; soc:soc_instance|cpu:cpu|backend:backend|cstack:cstack|cstack[0][9]                                              ; Stuck at GND due to stuck port data_in                                  ;
 ; soc:soc_instance|pmu:pmu|controller_driver:controller_driver|rec_data_buffer[5]                                  ; Lost fanout                                                             ;
 ; soc:soc_instance|pmu:pmu|vdc:vdc_instance|num_display[0][5]                                                      ; Stuck at VCC due to stuck port data_in                                  ;
+; soc:soc_instance|pmu:pmu|vdc:vdc_instance|signed_mode                                                            ; Stuck at GND due to stuck port data_in                                  ;
 ; soc:soc_instance|pmu:pmu|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|state~6 ; Lost fanout                                                             ;
 ; soc:soc_instance|pmu:pmu|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|state~7 ; Lost fanout                                                             ;
-; Total Number of Removed Registers = 52                                                                           ;                                                                         ;
+; Total Number of Removed Registers = 53                                                                           ;                                                                         ;
 +------------------------------------------------------------------------------------------------------------------+-------------------------------------------------------------------------+
 
 
@@ -501,7 +506,7 @@ Encoding Type:  One-Hot
 +----------------------------------------------+-------+
 ; Statistic                                    ; Value ;
 +----------------------------------------------+-------+
-; Total registers                              ; 2769  ;
+; Total registers                              ; 2768  ;
 ; Number of registers using Synchronous Clear  ; 1187  ;
 ; Number of registers using Synchronous Load   ; 12    ;
 ; Number of registers using Asynchronous Clear ; 0     ;
@@ -609,7 +614,7 @@ Encoding Type:  One-Hot
 ; 6:1                ; 2 bits    ; 8 LEs         ; 6 LEs                ; 2 LEs                  ; Yes        ; |toplevel|soc:soc_instance|cpu:cpu|backend:backend|wb_buffer.wb_dest[3]                                                                    ;
 ; 6:1                ; 32 bits   ; 128 LEs       ; 32 LEs               ; 96 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|sample_clk_div_cntr[13] ;
 ; 7:1                ; 2 bits    ; 8 LEs         ; 2 LEs                ; 6 LEs                  ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|controller_driver:controller_driver|uart_receiver_nofifo:uart_receiver_instance|bit_sample_cntr[1]      ;
-; 33:1               ; 4 bits    ; 88 LEs        ; 56 LEs               ; 32 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|vdc_fsm[2]                                                                             ;
+; 33:1               ; 4 bits    ; 88 LEs        ; 56 LEs               ; 32 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|vdc:vdc_instance|vdc_fsm:vdc_finite_state_machine|vdc_fsm[2]                                            ;
 ; 30:1               ; 2 bits    ; 40 LEs        ; 28 LEs               ; 12 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|uart_transmitter:uart_transmitter|shift_reg[3]                                                          ;
 ; 30:1               ; 2 bits    ; 40 LEs        ; 28 LEs               ; 12 LEs                 ; Yes        ; |toplevel|soc:soc_instance|pmu:pmu|uart_transmitter:uart_transmitter|shift_reg[1]                                                          ;
 ; 7:1                ; 16 bits   ; 64 LEs        ; 64 LEs               ; 0 LEs                  ; No         ; |toplevel|soc:soc_instance|inst_rom:inst_rom|Mux3                                                                                          ;
@@ -627,7 +632,7 @@ Encoding Type:  One-Hot
 
 
 +---------------------------------------------------------------------------------------------------------------+
-; Source assignments for soc:soc_instance|pmu:pmu|altsyncram:start_tex_rom_rtl_0|altsyncram_h771:auto_generated ;
+; Source assignments for soc:soc_instance|pmu:pmu|altsyncram:start_tex_rom_rtl_0|altsyncram_j771:auto_generated ;
 +---------------------------------+--------------------+------+-------------------------------------------------+
 ; Assignment                      ; Value              ; From ; To                                              ;
 +---------------------------------+--------------------+------+-------------------------------------------------+
@@ -1197,7 +1202,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; OPERATION_MODE                     ; ROM                                   ; Untyped                     ;
 ; WIDTH_A                            ; 8                                     ; Untyped                     ;
 ; WIDTHAD_A                          ; 9                                     ; Untyped                     ;
-; NUMWORDS_A                         ; 272                                   ; Untyped                     ;
+; NUMWORDS_A                         ; 274                                   ; Untyped                     ;
 ; OUTDATA_REG_A                      ; UNREGISTERED                          ; Untyped                     ;
 ; ADDRESS_ACLR_A                     ; NONE                                  ; Untyped                     ;
 ; OUTDATA_ACLR_A                     ; NONE                                  ; Untyped                     ;
@@ -1239,7 +1244,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; ECC_PIPELINE_STAGE_ENABLED         ; FALSE                                 ; Untyped                     ;
 ; WIDTH_ECCSTATUS                    ; 3                                     ; Untyped                     ;
 ; DEVICE_FAMILY                      ; Cyclone IV E                          ; Untyped                     ;
-; CBXI_PARAMETER                     ; altsyncram_h771                       ; Untyped                     ;
+; CBXI_PARAMETER                     ; altsyncram_j771                       ; Untyped                     ;
 +------------------------------------+---------------------------------------+-----------------------------+
 Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
 
@@ -1758,7 +1763,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 ; Entity Instance                           ; soc:soc_instance|pmu:pmu|altsyncram:start_tex_rom_rtl_0          ;
 ;     -- OPERATION_MODE                     ; ROM                                                              ;
 ;     -- WIDTH_A                            ; 8                                                                ;
-;     -- NUMWORDS_A                         ; 272                                                              ;
+;     -- NUMWORDS_A                         ; 274                                                              ;
 ;     -- OUTDATA_REG_A                      ; UNREGISTERED                                                     ;
 ;     -- WIDTH_B                            ; 1                                                                ;
 ;     -- NUMWORDS_B                         ; 1                                                                ;
@@ -1857,34 +1862,43 @@ Note: In order to hide this table in the UI and the text report file, please set
 +-------------------------------------------+------------------------------------------------------------------+
 
 
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "soc:soc_instance|pmu:pmu|vdc:vdc_instance|vdc_fsm:vdc_finite_state_machine"                               ;
++----------------------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port                       ; Type   ; Severity ; Details                                                                             ;
++----------------------------+--------+----------+-------------------------------------------------------------------------------------+
+; o_ctrl.num_disp_sign_write ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++----------------------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
 +-----------------------------------------------------+
 ; Post-Synthesis Netlist Statistics for Top Partition ;
 +-----------------------+-----------------------------+
 ; Type                  ; Count                       ;
 +-----------------------+-----------------------------+
 ; boundary_port         ; 4                           ;
-; cycloneiii_ff         ; 2769                        ;
+; cycloneiii_ff         ; 2768                        ;
 ;     ENA               ; 1548                        ;
 ;     ENA SCLR          ; 1186                        ;
 ;     ENA SLD           ; 10                          ;
 ;     SCLR              ; 1                           ;
 ;     SLD               ; 2                           ;
-;     plain             ; 22                          ;
-; cycloneiii_lcell_comb ; 6092                        ;
-;     arith             ; 174                         ;
+;     plain             ; 21                          ;
+; cycloneiii_lcell_comb ; 6088                        ;
+;     arith             ; 167                         ;
 ;         2 data inputs ; 157                         ;
-;         3 data inputs ; 17                          ;
-;     normal            ; 5918                        ;
+;         3 data inputs ; 10                          ;
+;     normal            ; 5921                        ;
 ;         0 data inputs ; 2                           ;
 ;         1 data inputs ; 14                          ;
-;         2 data inputs ; 286                         ;
-;         3 data inputs ; 198                         ;
-;         4 data inputs ; 5418                        ;
+;         2 data inputs ; 297                         ;
+;         3 data inputs ; 208                         ;
+;         4 data inputs ; 5400                        ;
 ; cycloneiii_pll        ; 1                           ;
 ; cycloneiii_ram_block  ; 128                         ;
 ;                       ;                             ;
-; Max LUT depth         ; 19.10                       ;
-; Average LUT depth     ; 7.22                        ;
+; Max LUT depth         ; 20.10                       ;
+; Average LUT depth     ; 7.26                        ;
 +-----------------------+-----------------------------+
 
 
@@ -1893,7 +1907,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:52     ;
+; Top            ; 00:00:43     ;
 +----------------+--------------+
 
 
@@ -1903,10 +1917,14 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
-    Info: Processing started: Mon Aug 17 17:34:48 2026
+    Info: Processing started: Mon Aug 17 18:42:13 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off DE0-BPU2 -c DE0-BPU2
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file /programacion/projects/hardware/de0-bpu2/rtl/soc/pmu/vdc/vdc_fsm.sv
+    Info (12023): Found entity 1: vdc_fsm File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc_fsm.sv Line: 2
+Info (12021): Found 1 design units, including 0 entities, in source file /programacion/projects/hardware/de0-bpu2/rtl/soc/pmu/vdc/vdc_ctrl_pckg.sv
+    Info (12022): Found design unit 1: vdc_ctrl_pckg (SystemVerilog) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc_ctrl_pckg.sv Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file /programacion/projects/hardware/de0-bpu2/rtl/soc/cpu/backend/inst_decoder.sv
     Info (12023): Found entity 1: inst_decoder File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/cpu/backend/inst_decoder.sv Line: 2
 Info (12021): Found 1 design units, including 1 entities, in source file /programacion/projects/hardware/de0-bpu2/rtl/soc/cpu/backend/cstack.sv
@@ -2024,9 +2042,10 @@ Warning (10230): Verilog HDL assignment warning at uart_receiver_nofifo.sv(102):
 Warning (10230): Verilog HDL assignment warning at uart_receiver_nofifo.sv(121): truncated value with size 32 to match size of target (2) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/uart/uart_receiver_nofifo.sv Line: 121
 Warning (10230): Verilog HDL assignment warning at uart_receiver_nofifo.sv(127): truncated value with size 32 to match size of target (3) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/uart/uart_receiver_nofifo.sv Line: 127
 Info (12128): Elaborating entity "vdc" for hierarchy "soc:soc_instance|pmu:pmu|vdc:vdc_instance" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/pmu.sv Line: 130
-Warning (10230): Verilog HDL assignment warning at vdc.sv(235): truncated value with size 32 to match size of target (4) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 235
-Warning (10230): Verilog HDL assignment warning at vdc.sv(308): truncated value with size 32 to match size of target (6) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 308
-Warning (10230): Verilog HDL assignment warning at vdc.sv(309): truncated value with size 32 to match size of target (6) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 309
+Warning (10230): Verilog HDL assignment warning at vdc.sv(127): truncated value with size 32 to match size of target (4) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 127
+Warning (10230): Verilog HDL assignment warning at vdc.sv(200): truncated value with size 32 to match size of target (6) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 200
+Warning (10230): Verilog HDL assignment warning at vdc.sv(201): truncated value with size 32 to match size of target (6) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 201
+Info (12128): Elaborating entity "vdc_fsm" for hierarchy "soc:soc_instance|pmu:pmu|vdc:vdc_instance|vdc_fsm:vdc_finite_state_machine" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/vdc.sv Line: 41
 Info (12128): Elaborating entity "uart_transmitter" for hierarchy "soc:soc_instance|pmu:pmu|uart_transmitter:uart_transmitter" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/pmu.sv Line: 143
 Info (12128): Elaborating entity "mmio_manager" for hierarchy "soc:soc_instance|mmio_manager:mmio_manager" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/soc.sv Line: 69
 Warning (10230): Verilog HDL assignment warning at mmio_manager.sv(55): truncated value with size 32 to match size of target (8) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/mmio_manager.sv Line: 55
@@ -2077,7 +2096,7 @@ Info (19000): Inferred 9 megafunctions from design logic
         Info (286033): Parameter OPERATION_MODE set to ROM
         Info (286033): Parameter WIDTH_A set to 8
         Info (286033): Parameter WIDTHAD_A set to 9
-        Info (286033): Parameter NUMWORDS_A set to 272
+        Info (286033): Parameter NUMWORDS_A set to 274
         Info (286033): Parameter OUTDATA_REG_A set to UNREGISTERED
         Info (286033): Parameter ADDRESS_ACLR_A set to NONE
         Info (286033): Parameter OUTDATA_ACLR_A set to NONE
@@ -2189,15 +2208,15 @@ Info (12133): Instantiated megafunction "soc:soc_instance|pmu:pmu|altsyncram:sta
     Info (12134): Parameter "OPERATION_MODE" = "ROM"
     Info (12134): Parameter "WIDTH_A" = "8"
     Info (12134): Parameter "WIDTHAD_A" = "9"
-    Info (12134): Parameter "NUMWORDS_A" = "272"
+    Info (12134): Parameter "NUMWORDS_A" = "274"
     Info (12134): Parameter "OUTDATA_REG_A" = "UNREGISTERED"
     Info (12134): Parameter "ADDRESS_ACLR_A" = "NONE"
     Info (12134): Parameter "OUTDATA_ACLR_A" = "NONE"
     Info (12134): Parameter "INDATA_ACLR_A" = "NONE"
     Info (12134): Parameter "WRCONTROL_ACLR_A" = "NONE"
     Info (12134): Parameter "INIT_FILE" = "db/DE0-BPU2.ram0_pmu_5cc91689.hdl.mif"
-Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_h771.tdf
-    Info (12023): Found entity 1: altsyncram_h771 File: E:/Programacion/Projects/Hardware/DE0-BPU2/projects/quartus/db/altsyncram_h771.tdf Line: 28
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_j771.tdf
+    Info (12023): Found entity 1: altsyncram_j771 File: E:/Programacion/Projects/Hardware/DE0-BPU2/projects/quartus/db/altsyncram_j771.tdf Line: 28
 Info (12130): Elaborated megafunction instantiation "soc:soc_instance|inst_rom:inst_rom|altsyncram:calc_rom_rtl_0"
 Info (12133): Instantiated megafunction "soc:soc_instance|inst_rom:inst_rom|altsyncram:calc_rom_rtl_0" with the following parameter:
     Info (12134): Parameter "OPERATION_MODE" = "ROM"
@@ -2327,17 +2346,17 @@ Info (17049): 3 registers lost all their fanouts during netlist optimizations.
 Info (144001): Generated suppressed messages file E:/Programacion/Projects/Hardware/DE0-BPU2/projects/quartus/output_files/DE0-BPU2.map.smsg
 Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
     Info (16011): Adding 1 node(s), including 0 DDIO, 1 PLL, 0 transceiver and 0 LCELL
-Info (21057): Implemented 6451 device resources after synthesis - the final resource count might be different
+Info (21057): Implemented 6447 device resources after synthesis - the final resource count might be different
     Info (21058): Implemented 3 input pins
     Info (21059): Implemented 1 output pins
-    Info (21061): Implemented 6318 logic cells
+    Info (21061): Implemented 6314 logic cells
     Info (21064): Implemented 128 RAM segments
     Info (21065): Implemented 1 PLLs
 Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 49 warnings
-    Info: Peak virtual memory: 4940 megabytes
-    Info: Processing ended: Mon Aug 17 17:36:13 2026
-    Info: Elapsed time: 00:01:25
-    Info: Total CPU time (on all processors): 00:01:42
+    Info: Peak virtual memory: 4924 megabytes
+    Info: Processing ended: Mon Aug 17 18:43:17 2026
+    Info: Elapsed time: 00:01:04
+    Info: Total CPU time (on all processors): 00:01:23
 
 
 +------------------------------------------+

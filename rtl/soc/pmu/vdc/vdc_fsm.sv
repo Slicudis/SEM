@@ -11,7 +11,7 @@ module vdc_fsm (
     input  wire       i_frame_lock,
 
     output vdc_ctrl_t o_ctrl,
-    output wire [4:0] o_vdc_fsm
+    output wire [4:0] o_vdc_fsm_val
 );
 
     vdc_ctrl_t ctrl;
@@ -113,6 +113,6 @@ module vdc_fsm (
     end
 
     assign o_ctrl = ctrl;
-    assign o_vdc_fsm = vdc_fsm;
+    assign o_vdc_fsm_val = vdc_fsm;
 
 endmodule : vdc_fsm

@@ -20,148 +20,40 @@ module vdc #(
     output wire [7:0] o_uart_send_data
 );
 
-    typedef enum logic [4:0] {
-        IDLE=5'h1f,
-        X_WRITE=5'd0,
-        Y_WRITE=5'd1,
-        PIXEL_SET=5'd2,
-        PIXEL_RST=5'd3,
-        LOAD_PIXEL=5'd4,
-        VRAM_BUFFER_PUSH=5'd5,
-        VRAM_BUFFER_RST=5'd6,
-        CHAR_BUFFER_WRITE=5'd7,
-        CHAR_BUFFER_PUSH=5'd8,
-        CHAR_BUFFER_RST=5'd9,
-        NUM_DISPLAY_WRITE=5'd10,
-        NUM_DISPLAY_RST=5'd11,
-        NUM_DISPLAY_SIGNED=5'd12,
-        NUM_DISPLAY_UNSIGNED=5'd13
-    } vdc_fsm_t;
+    reg frame_lock;
+    wire misc_buffer_push_available;
+    wire vram_buffer_push_available;
 
-    reg [4:0] vdc_fsm;
-    always_ff @(posedge i_clk) begin
-        if(i_sync_rst) begin
-            vdc_fsm <= IDLE;
-        end else if(i_clk_en) begin
-            vdc_fsm <= vdc_fsm_next;
-        end
-    end
+    vdc_ctrl_pckg::vdc_ctrl_t ctrl;
+    wire [4:0] vdc_fsm_val;
 
-    logic [4:0] vdc_fsm_next;
-    always_comb begin
-        vdc_fsm_next = vdc_fsm;
-        wdata_buffer_trigger = 0;
-        x_set = 0;
-        y_set = 0;
-        vram_buffer_rst = 0;
-        vram_buffer_write = 0;
-        vram_buffer_input = 0;
-        vram_buffer_buffer_trigger = 0;
-        vram_write = 0;
-        char_buffer_rst = 0;
-        char_buffer_write = 0;
-        char_disp_write = 0;
-        num_disp_num_write = 0;
-        num_disp_num_rst = 0;
-        num_disp_sign_write = 0;
-        num_disp_new_sign_mode = 0;
-        case(vdc_fsm)
-            IDLE: begin
-                if(i_req) begin
-                    vdc_fsm_next = {1'b0, i_opcode};
-                    wdata_buffer_trigger = 1;
-                end
-                end
-            X_WRITE: begin
-                vdc_fsm_next = IDLE;
-                x_set = 1;
-                end
-            Y_WRITE: begin
-                vdc_fsm_next = IDLE;
-                y_set = 1;
-                end
-            PIXEL_SET: begin
-                vdc_fsm_next = IDLE;
-                vram_buffer_write = 1;
-                vram_buffer_input = 1;
-                end
-            PIXEL_RST: begin
-                vdc_fsm_next = IDLE;
-                vram_buffer_write = 1;
-                vram_buffer_input = 0;
-                end
-            LOAD_PIXEL: begin
-                vdc_fsm_next = IDLE;
-                vram_buffer_buffer_trigger = 1;
-                end
-            VRAM_BUFFER_PUSH: begin
-                if(vram_buffer_push_available && !frame_lock) begin
-                    vdc_fsm_next = IDLE;
-                    vram_write = 1;
-                end
-                end
-            VRAM_BUFFER_RST: begin
-                vdc_fsm_next = IDLE;
-                vram_buffer_rst = 1;
-                end
-            CHAR_BUFFER_WRITE: begin
-                vdc_fsm_next = IDLE;
-                char_buffer_write = 1;
-                end
-            CHAR_BUFFER_PUSH: begin
-                if(misc_buffer_push_available) begin
-                    vdc_fsm_next = IDLE;
-                    char_disp_write = 1;
-                end
-                end
-            CHAR_BUFFER_RST: begin
-                vdc_fsm_next = IDLE;
-                char_buffer_rst = 1;
-                end
-            NUM_DISPLAY_WRITE: begin
-                if(misc_buffer_push_available) begin
-                    vdc_fsm_next = IDLE;
-                    num_disp_num_write = 1;
-                end
-                end
-            NUM_DISPLAY_RST: begin
-                if(misc_buffer_push_available) begin
-                    vdc_fsm_next = IDLE;
-                    num_disp_num_rst = 1;
-                end
-                end
-            NUM_DISPLAY_SIGNED: begin
-                if(misc_buffer_push_available) begin
-                    vdc_fsm_next = IDLE;
-                    num_disp_sign_write = 1;
-                    num_disp_new_sign_mode = 1;
-                end
-                end
-            NUM_DISPLAY_UNSIGNED: begin
-                if(misc_buffer_push_available) begin
-                    vdc_fsm_next = IDLE;
-                    num_disp_sign_write = 1;
-                    num_disp_new_sign_mode = 0;
-                end
-                end
-            default: /*Get stuck forever lol*/;
-        endcase
-    end
+    vdc_fsm vdc_fsm (
+        .i_clk                        (i_clk),
+        .i_clk_en                     (i_clk_en),
+        .i_sync_rst                   (i_sync_rst),
+        .i_req                        (i_req),
+        .i_opcode                     (i_opcode),
+        .i_vram_buffer_push_available (vram_buffer_push_available),
+        .i_misc_buffer_push_available (misc_buffer_push_available),
+        .i_frame_lock                 (frame_lock),
+        .o_ctrl                       (ctrl),
+        .o_vdc_fsm_val                (vdc_fsm_val)
+    );
 
     //Wdata buffer
 
-    logic wdata_buffer_trigger;
     reg [7:0] wdata_buffer;
     always_ff @(posedge i_clk) begin
-        if(i_clk_en && wdata_buffer_trigger) begin
+        if(i_clk_en && ctrl.wdata_buffer_trigger) begin
             wdata_buffer <= i_wdata; 
         end
     end
 
     //XY user vram buffer pointer registers
 
-    logic x_set;
-    logic y_set;
+    wire x_set = ctrl.x_set;
+    wire  y_set = ctrl.y_set;
+
     reg [4:0] u_vram_buffer_x;
     reg [4:0] u_vram_buffer_y;
 
@@ -177,9 +69,9 @@ module vdc #(
 
     //User VRAM buffer   
 
-    logic vram_buffer_rst;
-    logic vram_buffer_write;
-    logic vram_buffer_input;
+    wire vram_buffer_rst = ctrl.vram_buffer_rst;
+    wire vram_buffer_write = ctrl.vram_buffer_write;
+    wire vram_buffer_input = ctrl.vram_buffer_input;
     reg [31:0][31:0] vram_buffer;
 
     always_ff @(posedge i_clk) begin
@@ -194,7 +86,7 @@ module vdc #(
         end
     end
 
-    logic vram_buffer_buffer_trigger;
+    wire vram_buffer_buffer_trigger = ctrl.vram_buffer_buffer_trigger;
     reg vram_buffer_buffer;
 
     always_ff @(posedge i_clk) begin
@@ -205,7 +97,7 @@ module vdc #(
 
     //VRAM
 
-    logic vram_write;
+    wire vram_write = ctrl.vram_write;
     reg [31:0][31:0] vram;
 
     always_ff @(posedge i_clk) begin
@@ -218,8 +110,8 @@ module vdc #(
 
     //Char buffer
 
-    logic char_buffer_rst;
-    logic char_buffer_write;
+    wire char_buffer_rst = ctrl.char_buffer_rst;
+    wire char_buffer_write = ctrl.char_buffer_write;
     reg [3:0] char_buffer_ptr;
     reg [7:0] char_buffer [9:0];
 
@@ -239,7 +131,7 @@ module vdc #(
 
     //Char display
 
-    logic char_disp_write;
+    wire char_disp_write = ctrl.char_disp_write;
     reg [7:0] char_display [9:0];
 
     always_ff @(posedge i_clk) begin
@@ -255,14 +147,13 @@ module vdc #(
     wire [7:0] bcd_lut_idx = (num_disp_val[7] && signed_mode) ? -num_disp_val : num_disp_val;
     wire [11:0] bcd_num_disp_input = bcd_lut_pckg::BCD_LUT[bcd_lut_idx];
 
-    logic num_disp_num_write;
-    logic num_disp_num_rst;
-    logic num_disp_sign_write;
-    logic num_disp_new_sign_mode;
+    wire num_disp_num_write = ctrl.num_disp_num_write;
+    wire num_disp_num_rst = ctrl.num_disp_num_rst;
+    wire num_disp_sign_write = ctrl.num_disp_num_rst;
+    wire num_disp_new_sign_mode = ctrl.num_disp_new_sign_mode;
     reg [7:0] num_disp_val;
     reg [7:0] num_display [3:0];
     reg signed_mode;
-
 
     always_ff @(posedge i_clk) begin
         if(i_sync_rst) begin
@@ -311,8 +202,8 @@ module vdc #(
         end
     end
 
-    wire misc_buffer_push_available = (printer_y_ptr < 32);
-    wire vram_buffer_push_available = ((printer_x_ptr == 33) && (printer_y_ptr == 0)) || (printer_y_ptr == 32);
+    assign misc_buffer_push_available = (printer_y_ptr < 32);
+    assign vram_buffer_push_available = ((printer_x_ptr == 33) && (printer_y_ptr == 0)) || (printer_y_ptr == 32);
 
     /*
         (char display)         (number display)  
@@ -342,21 +233,21 @@ module vdc #(
 
     end
 
-    assign o_busy = vdc_fsm != IDLE;
+    assign o_busy = vdc_fsm_val != IDLE;
 
     assign o_pixel_data = vram_buffer_buffer;
 
     assign o_uart_send_req = !i_uart_busy;
     assign o_uart_send_data = ascii_char_to_print;
 
-    reg frame_lock;
+    //Frame lock logic
     generate
         if(FRAME_LOCK) begin
             always_ff @(posedge i_clk) begin
                 if(i_sync_rst) begin
                     frame_lock <= 0;
                 end else if(i_clk_en) begin
-                    if((vdc_fsm == VRAM_BUFFER_PUSH) && !frame_lock) begin
+                    if((vdc_fsm_val == VRAM_BUFFER_PUSH) && !frame_lock) begin
                         frame_lock <= 1;
                     end else if((printer_x_ptr == 33) && (printer_y_ptr == 0) && !i_uart_busy) begin
                         frame_lock <= 0;
