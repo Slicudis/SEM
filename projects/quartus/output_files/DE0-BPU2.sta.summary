@@ -3,15 +3,15 @@ Timing Analyzer Summary
 ------------------------------------------------------------
 
 Type  : Slow 1200mV 85C Model Setup 'pll_80mhz|altpll_component|auto_generated|pll1|clk[0]'
-Slack : -1.435
-TNS   : -24.603
+Slack : -1.640
+TNS   : -29.855
 
 Type  : Slow 1200mV 85C Model Hold 'pll_80mhz|altpll_component|auto_generated|pll1|clk[0]'
-Slack : 0.323
+Slack : 0.315
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Minimum Pulse Width 'pll_80mhz|altpll_component|auto_generated|pll1|clk[0]'
-Slack : 5.990
+Slack : 5.989
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Minimum Pulse Width 'i_clk_50mhz'
@@ -19,15 +19,15 @@ Slack : 9.835
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Setup 'pll_80mhz|altpll_component|auto_generated|pll1|clk[0]'
-Slack : -0.110
-TNS   : -0.770
+Slack : -0.277
+TNS   : -0.409
 
 Type  : Slow 1200mV 0C Model Hold 'pll_80mhz|altpll_component|auto_generated|pll1|clk[0]'
-Slack : 0.300
+Slack : 0.304
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Minimum Pulse Width 'pll_80mhz|altpll_component|auto_generated|pll1|clk[0]'
-Slack : 5.986
+Slack : 5.990
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Minimum Pulse Width 'i_clk_50mhz'
@@ -35,15 +35,15 @@ Slack : 9.818
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Setup 'pll_80mhz|altpll_component|auto_generated|pll1|clk[0]'
-Slack : 4.738
+Slack : 4.680
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Hold 'pll_80mhz|altpll_component|auto_generated|pll1|clk[0]'
-Slack : 0.157
+Slack : 0.153
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Minimum Pulse Width 'pll_80mhz|altpll_component|auto_generated|pll1|clk[0]'
-Slack : 5.999
+Slack : 5.998
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Minimum Pulse Width 'i_clk_50mhz'

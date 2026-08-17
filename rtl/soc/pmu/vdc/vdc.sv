@@ -108,82 +108,36 @@ module vdc #(
         end
     end
 
-    //Char buffer
-
-    wire char_buffer_rst = ctrl.char_buffer_rst;
-    wire char_buffer_write = ctrl.char_buffer_write;
-    reg [3:0] char_buffer_ptr;
-    reg [7:0] char_buffer [9:0];
-
-    always_ff @(posedge i_clk) begin
-        if(i_sync_rst) begin
-            char_buffer <= '{default:" "};
-        end else if(i_clk_en) begin
-            if(char_buffer_rst) begin
-                char_buffer <= '{default:" "};
-                char_buffer_ptr <= 0;
-            end else if(char_buffer_write) begin
-                char_buffer[char_buffer_ptr] <= bpu2char_ascii_lut_pckg::lut[wdata_buffer[4:0]];
-                char_buffer_ptr <= (char_buffer_ptr == 9) ? 0 : (char_buffer_ptr + 1);
-            end
-        end
-    end
-
     //Char display
 
-    wire char_disp_write = ctrl.char_disp_write;
-    reg [7:0] char_display [9:0];
+    wire [7:0] char_display_vals [9:0];
 
-    always_ff @(posedge i_clk) begin
-        if(i_sync_rst) begin
-            char_display <= '{default:" "};
-        end else if(i_clk_en && char_disp_write) begin
-            char_display <= char_buffer;
-        end
-    end
+    char_display char_display_instance (
+        .i_clk               (i_clk),
+        .i_clk_en            (i_clk_en),
+        .i_sync_rst          (i_sync_rst),
+        .i_char_buffer_rst   (ctrl.char_buffer_rst),
+        .i_char_buffer_write (ctrl.char_buffer_write),
+        .i_char_disp_write   (ctrl.char_disp_write),
+        .i_wdata_buffer      (wdata_buffer),
+        .o_char_display_vals (char_display_vals)
+    );
 
     //Number display
 
-    wire [7:0] bcd_lut_idx = (num_disp_val[7] && signed_mode) ? -num_disp_val : num_disp_val;
-    wire [11:0] bcd_num_disp_input = bcd_lut_pckg::BCD_LUT[bcd_lut_idx];
+    wire [7:0] num_display_vals [3:0];
 
-    wire num_disp_num_write = ctrl.num_disp_num_write;
-    wire num_disp_num_rst = ctrl.num_disp_num_rst;
-    wire num_disp_sign_write = ctrl.num_disp_num_rst;
-    wire num_disp_new_sign_mode = ctrl.num_disp_new_sign_mode;
-    reg [7:0] num_disp_val;
-    reg [7:0] num_display [3:0];
-    reg signed_mode;
-
-    always_ff @(posedge i_clk) begin
-        if(i_sync_rst) begin
-            num_disp_val <= 0;
-        end else if(i_clk_en) begin
-            if(num_disp_num_rst) begin
-                num_disp_val <= 0;
-            end else if(num_disp_num_write) begin
-                num_disp_val <= wdata_buffer;
-            end
-            if(num_disp_sign_write) begin
-                signed_mode <= num_disp_new_sign_mode;
-            end
-        end
-    end
-
-    always_ff @(posedge i_clk) begin
-        if(i_sync_rst) begin
-            num_display <= '{"0", "0", "0", " "};
-        end else if(i_clk_en) begin
-            if(num_disp_num_rst) begin
-                num_display <= '{"0", "0", "0", " "};
-            end else begin
-                num_display[0] <= num_disp_val[7] ? "-" : "+";
-                num_display[1] <= {4'h3, bcd_num_disp_input[11:8]};
-                num_display[2] <= {4'h3, bcd_num_disp_input[7:4]};
-                num_display[3] <= {4'h3, bcd_num_disp_input[3:0]};
-            end
-        end
-    end
+    num_display num_display (
+        .i_clk              (i_clk),
+        .i_clk_en           (i_clk_en),
+        .i_sync_rst         (i_sync_rst),
+        .i_num_write        (ctrl.num_disp_num_write),
+        .i_num_rst          (ctrl.num_disp_num_rst),
+        .i_sign_write       (ctrl.num_disp_sign_write),
+        .i_new_sign_mode    (ctrl.num_disp_new_sign_mode),
+        .i_wdata_buffer     (wdata_buffer),
+        .o_num_display_vals (num_display_vals)
+    );
 
     //Video printer
 
@@ -219,9 +173,9 @@ module vdc #(
         ascii_char_to_print = vram[printer_x_ptr[4:0]][printer_y_ptr[4:0]] ? "#" : " ";
 
         if(printer_y_ptr == 32) begin
-            ascii_char_to_print = char_display[printer_x_ptr[3:0]];
+            ascii_char_to_print = char_display_vals[printer_x_ptr[3:0]];
             if(printer_x_ptr >= 10) ascii_char_to_print = " ";
-            if(printer_x_ptr >= 28) ascii_char_to_print = num_display[printer_x_ptr[1:0]];
+            if(printer_x_ptr >= 28) ascii_char_to_print = num_display_vals[printer_x_ptr[1:0]];
         end
 
         if(printer_x_ptr == 32) ascii_char_to_print = "\n";
@@ -232,13 +186,6 @@ module vdc #(
         if((printer_y_ptr == 0) && (printer_x_ptr == 33)) ascii_char_to_print = "H";
 
     end
-
-    assign o_busy = vdc_fsm_val != IDLE;
-
-    assign o_pixel_data = vram_buffer_buffer;
-
-    assign o_uart_send_req = !i_uart_busy;
-    assign o_uart_send_data = ascii_char_to_print;
 
     //Frame lock logic
     generate
@@ -256,6 +203,14 @@ module vdc #(
             end
         end
     endgenerate
+
+    assign o_busy = vdc_fsm_val != IDLE;
+
+    assign o_pixel_data = vram_buffer_buffer;
+    assign o_uart_send_req = !i_uart_busy;
+    assign o_uart_send_data = ascii_char_to_print;
+
+    
 
     //Debug mode shenanigans
 
