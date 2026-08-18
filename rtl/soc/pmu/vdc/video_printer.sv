@@ -81,5 +81,6 @@ module video_printer (
 
     assign o_uart_send_req = !i_uart_busy;
     assign o_uart_send_data = ascii_char_to_print;
+    assign o_frame_lock = frame_lock;
 
 endmodule : video_printer

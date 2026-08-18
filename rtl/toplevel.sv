@@ -19,7 +19,7 @@ module toplevel (
         end
     end
 
-    pll80mhz pll_80mhz (
+    pll1228khz pll1228khz (
         .inclk0 (i_clk_50mhz),
         .c0     (clk),
         .locked (clk_en)
@@ -40,7 +40,7 @@ module toplevel (
 
     soc #(
         .BAUD_RATE (76800),
-        .CLK_FREQ  (80000000)
+        .CLK_FREQ  (1228800)
     ) soc_instance (
         .i_clk      (clk),
         .i_clk_en   (clk_en),
