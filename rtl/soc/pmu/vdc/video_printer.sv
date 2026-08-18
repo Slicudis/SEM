@@ -65,7 +65,7 @@ module video_printer (
     end
 
     //Frame lock logic
-
+    
     reg frame_lock;
     always_ff @(posedge i_clk) begin
         if(i_sync_rst) begin
