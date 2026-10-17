@@ -1,8 +1,6 @@
 //TODO: Make the thing look nicer by making a control lines struct package and modules for each thing.
 
-module vdc #(
-    parameter bit DEBUG_MODE = 0
-)(
+module vdc (
     input wire        i_clk,
     input wire        i_clk_en,
     input wire        i_sync_rst,
@@ -53,7 +51,7 @@ module vdc #(
     wire [31:0][31:0] vram_vals;
     wire              vram_buffer_buffer;
 
-    vram vram (
+    pixel_display_unit pixel_display_unit (
         .i_clk                        (i_clk),
         .i_clk_en                     (i_clk_en),
         .i_sync_rst                   (i_sync_rst),
@@ -73,7 +71,7 @@ module vdc #(
 
     wire [7:0] char_display_vals [9:0];
 
-    char_display char_display (
+    char_display_unit char_display_unit (
         .i_clk               (i_clk),
         .i_clk_en            (i_clk_en),
         .i_sync_rst          (i_sync_rst),
@@ -88,7 +86,7 @@ module vdc #(
 
     wire [7:0] num_display_vals [3:0];
 
-    num_display num_display (
+    num_display_unit num_display_unit (
         .i_clk              (i_clk),
         .i_clk_en           (i_clk_en),
         .i_sync_rst         (i_sync_rst),
@@ -121,20 +119,6 @@ module vdc #(
     assign o_busy = vdc_fsm_val != IDLE;
 
     assign o_pixel_data = vram_buffer_buffer;
-
-
-    //Debug mode shenanigans
-
-    generate
-        if(DEBUG_MODE) begin
-            always_ff @(posedge i_clk) begin
-                if(i_clk_en && o_uart_send_req) begin
-                    //$write("%c", o_uart_send_data);
-                end
-            end
-        end
-    endgenerate
-    
 
 endmodule : vdc
 

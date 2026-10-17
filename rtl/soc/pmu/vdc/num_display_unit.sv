@@ -1,4 +1,4 @@
-module num_display (
+module num_display_unit (
     input  wire       i_clk,
     input  wire       i_clk_en,
     input  wire       i_sync_rst,
@@ -42,19 +42,15 @@ module num_display (
 
     always_ff @(posedge i_clk) begin
         if(i_sync_rst) begin
-            num_display <= '{"0", "0", "0", " "};
+            num_display <= '{"0", "0", "0", "+"};
         end else if(i_clk_en) begin
-            if(i_num_rst) begin
-                num_display <= '{"0", "0", "0", " "};
-            end else begin
-                num_display[0] <= num_disp_val[7] ? "-" : "+";
-                num_display[1] <= {4'h3, bcd_num_disp_input[11:8]};
-                num_display[2] <= {4'h3, bcd_num_disp_input[7:4]};
-                num_display[3] <= {4'h3, bcd_num_disp_input[3:0]};
-            end
+            num_display[0] <= num_disp_val[7] ? "-" : "+";
+            num_display[1] <= {4'h3, bcd_num_disp_input[11:8]};
+            num_display[2] <= {4'h3, bcd_num_disp_input[7:4]};
+            num_display[3] <= {4'h3, bcd_num_disp_input[3:0]};
         end
     end
 
     assign o_num_display_vals = num_display;
 
-endmodule : num_display
+endmodule : num_display_unit

@@ -35,23 +35,23 @@ module uart_transmitter #(
     } state_t;
 
     reg [CLKDIVWIDTH-1:0] clk_div_cntr;
-    reg                   state = IDLE;
-    reg [10:0]            shift_reg; //{2 stop bits, data, start bit}
+    reg                   trans_fsm = IDLE;
+    reg [9:0]             shift_reg; //{stop bit, data, start bit}
     reg                   output_buffer = 1'b1;
 
     //TX state machine
     always_ff @(posedge i_clk) begin
         if(i_sync_rst) begin
-            state <= IDLE;
+            trans_fsm <= IDLE;
             clk_div_cntr <= 0;
         end else if(i_clk_en) begin
-            case(state)
+            case(trans_fsm)
                 IDLE: begin
-                    if(i_send_req) state <= SENDING;
+                    if(i_send_req) trans_fsm <= SENDING;
                     clk_div_cntr <= 0;
                     end    
                 SENDING: begin
-                    if((clk_div_cntr == CLKDIVTHRESHOLD) && (shift_reg[9:1] == 0)) state <= IDLE;
+                    if((clk_div_cntr == CLKDIVTHRESHOLD) && (shift_reg[9:1] == 0)) trans_fsm <= IDLE;
                     clk_div_cntr <= (clk_div_cntr == CLKDIVTHRESHOLD) ? 0 : (clk_div_cntr + 1);
                     end
                 default: /**/;
@@ -62,7 +62,7 @@ module uart_transmitter #(
     //TX data shift register
     always_ff @(posedge i_clk) begin
         if(i_clk_en) begin
-            if((state == IDLE) && i_send_req) shift_reg <= {2'b11, i_send_data, 1'b0};
+            if((trans_fsm == IDLE) && i_send_req) shift_reg <= {1'b1, i_send_data, 1'b0};
             else if(clk_div_cntr == CLKDIVTHRESHOLD) shift_reg <= (shift_reg >> 1);
         end
     end
@@ -72,12 +72,12 @@ module uart_transmitter #(
         if(i_sync_rst) begin
             output_buffer <= 1'b1;
         end else if(i_clk_en) begin
-            output_buffer <= (state == IDLE) || shift_reg[0];
+            output_buffer <= (trans_fsm == IDLE) || shift_reg[0];
         end
     end
 
     //TX pin assignments
-    assign o_send_busy = (state == SENDING);
+    assign o_send_busy = (trans_fsm == SENDING);
     assign o_uart_tx = output_buffer;
 
 endmodule : uart_transmitter

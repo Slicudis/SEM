@@ -1,7 +1,6 @@
 module soc #(
     parameter     CLK_FREQ = 100000000,
-    parameter     BAUD_RATE = 9600,
-    parameter bit DEBUG_MODE = 0
+    parameter     BAUD_RATE = 9600
 )(
     input wire i_clk,
     input wire i_clk_en,
@@ -24,8 +23,7 @@ module soc #(
 
     pmu #(
         .UART_BAUDRATE (BAUD_RATE),
-        .CLOCK_FREQ    (CLK_FREQ),
-        .DEBUG_MODE    (DEBUG_MODE)
+        .CLOCK_FREQ    (CLK_FREQ)
     ) pmu (
         .i_clk        (i_clk),
         .i_clk_en     (i_clk_en),
@@ -86,9 +84,7 @@ module soc #(
         .i_data      (mem_o_data)
     );
 
-   inst_rom #(
-    .TB_MODE (DEBUG_MODE)
-   ) inst_rom (
+   inst_rom inst_rom (
     .i_clk     (i_clk),
     .i_clk_en  (i_clk_en),
     .i_rom_sel (pmu_o_rom_sel),

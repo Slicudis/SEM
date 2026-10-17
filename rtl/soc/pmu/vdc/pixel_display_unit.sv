@@ -1,4 +1,4 @@
-module vram (
+module pixel_display_unit (
     input  wire              i_clk,
     input  wire              i_clk_en,
     input  wire              i_sync_rst,
@@ -69,4 +69,4 @@ module vram (
     assign o_vram_vals = vram;
     assign o_vram_buffer_buffer = vram_buffer_buffer;
 
-endmodule : vram
+endmodule : pixel_display_unit

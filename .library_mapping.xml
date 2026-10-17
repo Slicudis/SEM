@@ -3,7 +3,7 @@
   <Mappings Location="Common Libraries/IEEE" Library="ieee"/>
   <Mappings Location="Common Libraries/IEEE Synopsys" Library="ieee"/>
   <Mappings Location="Common Libraries" Library="not mapped"/>
-  <Mappings Location="" Library="rtl"/>
   <Mappings Location="Common Libraries/STD" Library="std"/>
-  <Mappings Location="rtl/testbench/soc_tb.sv" Library="work"/>
+  <Mappings Location="rtl/soc/pmu/vdc" Library="vdc"/>
+  <Mappings Location="" Library="work"/>
 </com.sigasi.hdt.shared.librarymapping.model:LibraryMappings>

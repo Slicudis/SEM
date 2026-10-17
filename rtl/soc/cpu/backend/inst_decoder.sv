@@ -103,15 +103,15 @@ module inst_decoder (
                 end
             ctrl_pckg::CAL: begin
                 ctrl.pc_jmp = 1'b1;
+                ctrl.brh_tgt = i_inst[9:0];
                 ctrl.cstack_en = 1'b1;
                 ctrl.cstack_mode = ctrl_pckg::CSTACK_PSH;
-                ctrl.brh_tgt = i_inst[9:0];
                 end
             ctrl_pckg::RET: begin
                 ctrl.pc_jmp = 1'b1;
+                ctrl.brh_tgt = i_cstack_top_data;
                 ctrl.cstack_en = 1'b1;
                 ctrl.cstack_mode = ctrl_pckg::CSTACK_POP;
-                ctrl.brh_tgt = i_cstack_top_data;
                 end
             ctrl_pckg::LOD: begin
                 ctrl.wb_en = 1'b1;

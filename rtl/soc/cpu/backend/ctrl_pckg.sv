@@ -20,13 +20,13 @@ package ctrl_pckg;
     } opcode_t;
 
     typedef enum logic [2:0] {
-        ALU_ADD,
-        ALU_SUB,
-        ALU_NOR,
-        ALU_AND,
-        ALU_XOR,
-        ALU_RSH,
-        ALU_MVB
+        ALU_ADD=3'h0,
+        ALU_SUB=3'h1,
+        ALU_NOR=3'h2,
+        ALU_AND=3'h3,
+        ALU_XOR=3'h4,
+        ALU_RSH=3'h5,
+        ALU_MVB=3'h6
     } alu_func_t;
 
     typedef enum logic {
@@ -35,8 +35,8 @@ package ctrl_pckg;
     } wb_sel_t;
 
     typedef enum logic {
-        CSTACK_PSH,
-        CSTACK_POP
+        CSTACK_PSH=1'b0,
+        CSTACK_POP=1'b1
     } cstack_mode_t;
 
     typedef struct packed {
@@ -48,9 +48,9 @@ package ctrl_pckg;
         logic [7:0]   alu_src2;
         logic         set_flags;
         logic         pc_jmp;
+        logic [9:0]   brh_tgt;
         logic         cstack_en;
         cstack_mode_t cstack_mode;
-        logic [9:0]   brh_tgt;
         logic         mem_req;
         logic         mem_rw;
     } ctrl_t;

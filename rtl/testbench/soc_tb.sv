@@ -1,4 +1,6 @@
 `include "bcd_lut_pckg.sv"
+`include "vdc_ctrl_pckg.sv"
+
 `include "bpu2char_ascii_lut_pckg.sv"
 `include "ctrl_pckg.sv"
 
@@ -30,8 +32,7 @@ module soc_tb (
 
     soc #(
         .CLK_FREQ   (1024),
-        .BAUD_RATE  (1024/8),
-        .DEBUG_MODE (1)
+        .BAUD_RATE  (1024/8)
     ) soc (
         .i_clk      (i_clk),
         .i_clk_en   (i_clk_en),

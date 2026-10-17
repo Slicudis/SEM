@@ -1,0 +1,46 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="Page-1" id="8B8LCOKAHrsk8hH2YqXc">
+    <mxGraphModel dx="689" dy="400" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="3000" pageHeight="3000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="71T5qPotgbke2HUwTS9m-4" edge="1" parent="1" source="71T5qPotgbke2HUwTS9m-1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="71T5qPotgbke2HUwTS9m-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="71T5qPotgbke2HUwTS9m-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="display value register" vertex="1">
+          <mxGeometry height="40" width="80" x="880" y="240" as="geometry" />
+        </mxCell>
+        <mxCell id="71T5qPotgbke2HUwTS9m-5" edge="1" parent="1" source="71T5qPotgbke2HUwTS9m-2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="71T5qPotgbke2HUwTS9m-3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="71T5qPotgbke2HUwTS9m-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="Binary to decimal ASCII decoder" vertex="1">
+          <mxGeometry height="60" width="80" x="880" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="71T5qPotgbke2HUwTS9m-10" edge="1" parent="1" source="71T5qPotgbke2HUwTS9m-3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="980" y="400" />
+              <mxPoint x="980" y="320" />
+            </Array>
+            <mxPoint x="1000" y="320" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="71T5qPotgbke2HUwTS9m-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="ASCII num buffer" vertex="1">
+          <mxGeometry height="40" width="80" x="880" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="71T5qPotgbke2HUwTS9m-7" edge="1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="920" y="220" as="sourcePoint" />
+            <mxPoint x="919.9" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="71T5qPotgbke2HUwTS9m-9" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Request" vertex="1">
+          <mxGeometry height="20" width="60" x="890" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="71T5qPotgbke2HUwTS9m-11" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Print digits" vertex="1">
+          <mxGeometry height="20" width="40" x="1000" y="310" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

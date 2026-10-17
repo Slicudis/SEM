@@ -1,6 +1,4 @@
-module inst_rom #(
-    parameter bit TB_MODE = 0
-)(
+module inst_rom (
     input  wire        i_clk,
     input  wire        i_clk_en,
     
@@ -59,27 +57,14 @@ module inst_rom #(
     end
 
     initial begin
-        if(TB_MODE) begin
-            $readmemb("../rtl/soc/inst_rom/rom_files/calc.bin", calc_rom);
-            $readmemb("../rtl/soc/inst_rom/rom_files/tetris.bin", tetris_rom);
-            $readmemb("../rtl/soc/inst_rom/rom_files/snake.bin", snake_rom);
-            $readmemb("../rtl/soc/inst_rom/rom_files/ms.bin", ms_rom);
+        $readmemb("rom_files/calc.bin", calc_rom);
+        $readmemb("rom_files/tetris.bin", tetris_rom);
+        $readmemb("rom_files/snake.bin", snake_rom);
+        $readmemb("rom_files/ms.bin", ms_rom);
 
-            $readmemb("../rtl/soc/inst_rom/rom_files/pi.bin", pi_rom);
-            $readmemb("../rtl/soc/inst_rom/rom_files/dvd.bin", dvd_rom);
-            $readmemb("../rtl/soc/inst_rom/rom_files/maze.bin", maze_rom);
-            
-        end else begin
-            $readmemb("rom_files/calc.bin", calc_rom);
-            $readmemb("rom_files/tetris.bin", tetris_rom);
-            $readmemb("rom_files/snake.bin", snake_rom);
-            $readmemb("rom_files/ms.bin", ms_rom);
-
-            $readmemb("rom_files/pi.bin", pi_rom);
-            $readmemb("rom_files/dvd.bin", dvd_rom);
-            $readmemb("rom_files/maze.bin", maze_rom);
-        end
-        
+        $readmemb("rom_files/pi.bin", pi_rom);
+        $readmemb("rom_files/dvd.bin", dvd_rom);
+        $readmemb("rom_files/maze.bin", maze_rom);
     end
 
     logic [15:0] selected_data;

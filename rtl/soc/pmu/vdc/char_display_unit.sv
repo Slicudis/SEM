@@ -1,4 +1,4 @@
-module char_display (
+module char_display_unit (
     input  wire       i_clk,
     input  wire       i_clk_en,
     input  wire       i_sync_rst,
@@ -11,7 +11,6 @@ module char_display (
     output wire [7:0] o_char_display_vals [9:0]
     
 );
-
 
     reg [3:0] char_buffer_ptr;
     reg [7:0] char_buffer [9:0];
@@ -44,4 +43,4 @@ module char_display (
 
     assign o_char_display_vals = char_display;
 
-endmodule : char_display
+endmodule : char_display_unit

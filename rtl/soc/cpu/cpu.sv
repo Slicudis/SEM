@@ -1,8 +1,4 @@
-module cpu #(
-    parameter     INPUT_CLK_FREQ = 100000000,
-    parameter     CPU_CLOCK_FREQ = 5000000,
-    parameter bit DEBUG_MODE = 0
-)(
+module cpu (
     input wire        i_clk,
     input wire        i_clk_en,
     input wire        i_sync_rst,
@@ -20,8 +16,6 @@ module cpu #(
     input  wire [7:0] i_data
 
 );
-    // === CLK DIVIDER ===
-    
 
     // === FRONTEND (FETCH) ===
 
@@ -63,17 +57,5 @@ module cpu #(
 
     assign o_data_req = data_req && i_clk_en;
     assign o_data_rw = data_rw && i_clk_en;
-
-    generate
-        if(DEBUG_MODE) begin
-            always @(posedge i_clk) begin
-                if(i_clk_en && (i_inst[15:12] == 1)) begin
-                    $write("halted");
-                    $finish();
-                end
-            end
-        end
-    endgenerate
-    
 
 endmodule : cpu

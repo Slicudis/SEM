@@ -1,7 +1,6 @@
 module pmu #(
     parameter     UART_BAUDRATE = 9600,
-    parameter     CLOCK_FREQ = 100_000_000,
-    parameter bit DEBUG_MODE = 0
+    parameter     CLOCK_FREQ = 100_000_000
 )(
     input  wire       i_clk,
     input  wire       i_clk_en,
@@ -29,18 +28,14 @@ module pmu #(
 
 );
 
-    localparam START_TEXT_SIZE = 274;
-    localparam ROM_PTRWIDTH = $clog2(START_TEXT_SIZE + 1);
+    localparam BOOT_TEXT_ROM_SIZE = 274;
+    localparam ROM_PTRWIDTH = $clog2(BOOT_TEXT_ROM_SIZE + 1);
     
 
-    logic [7:0] start_tex_rom [START_TEXT_SIZE-1:0];
+    logic [7:0] start_tex_rom [BOOT_TEXT_ROM_SIZE-1:0];
     reg [7:0] text_rom_buffer;
     initial begin
-        if(DEBUG_MODE) begin
-            $readmemh("../rtl/soc/pmu/firmware_text/start_text.hex", start_tex_rom);
-        end else begin
-            $readmemh("firmware_text/start_text.hex", start_tex_rom);
-        end
+        $readmemh("firmware_text/start_text.hex", start_tex_rom);
     end
 
     always_ff @(posedge i_clk) begin
@@ -68,7 +63,7 @@ module pmu #(
             case(pmu_fsm)
                 SETUP: begin
                     if(!uart_trans_o_send_busy) text_rom_ptr <= text_rom_ptr + 1;
-                    if(text_rom_ptr == (START_TEXT_SIZE + 1)) pmu_fsm <= WAIT_FOR_INPUT;
+                    if(text_rom_ptr == (BOOT_TEXT_ROM_SIZE + 1)) pmu_fsm <= WAIT_FOR_INPUT;
                     end
                 WAIT_FOR_INPUT: begin
                     if(data_rdy_notif && (raw_received_byte >= "1") && (raw_received_byte <= "7")) begin
@@ -113,9 +108,7 @@ module pmu #(
     wire       vdc_o_uart_send_req;
     wire [7:0] vdc_o_uart_send_data;
 
-    vdc #(
-        .DEBUG_MODE(DEBUG_MODE)
-    ) vdc_instance (
+    vdc vdc (
         .i_clk            (i_clk),
         .i_clk_en         (i_clk_en),
         .i_sync_rst       (i_sync_rst),
