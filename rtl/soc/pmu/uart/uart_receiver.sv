@@ -1,16 +1,14 @@
 module uart_receiver #(
     parameter CLK_FREQ = 100000000, //Internal clock frequency
     parameter BAUD_RATE = 9600, //UART target baud rate
-    parameter BADDRWIDTH = 6, //Receiver FIFO size exponent
     parameter SAMPLE_EXP = 3 //Per-bit sample exponent
 )(
     input  wire       i_clk,
     input  wire       i_clk_en,
     input  wire       i_sync_rst,
 
-    output wire       o_data_available,
+    output wire       o_data_rdy_notif,
     output wire [7:0] o_data,
-    input  wire       i_read_req,
 
     input  wire       i_uart_rx
 );
@@ -42,17 +40,17 @@ module uart_receiver #(
 
     //Negative edge detector
 
-    wire rx_negedge = rx_prev && !rx_buffer;
-    generate
-        reg rx_prev;
-        always_ff @(posedge i_clk) begin
-            if(i_sync_rst) begin
-                rx_prev <= 1; 
-            end else if(i_clk_en) begin
-                rx_prev <= rx_buffer;
-            end
-        end
-    endgenerate
+    //wire rx_negedge = rx_prev && !rx_buffer;
+    //generate
+    //    reg rx_prev;
+    //    always_ff @(posedge i_clk) begin
+    //        if(i_sync_rst) begin
+    //            rx_prev <= 1; 
+    //        end else if(i_clk_en) begin
+    //            rx_prev <= rx_buffer;
+    //        end
+    //    end
+    //endgenerate
     
     //RX logic
     typedef enum logic [1:0] {
@@ -68,24 +66,24 @@ module uart_receiver #(
     reg [BIT_CLKDIVWIDTH-1:0] bit_clk_div_cntr;
     reg [SAMPLE_CLKDIVWIDTH-1:0] sample_clk_div_cntr;
     reg [SAMPLE_EXP-1:0] bit_sample_cntr;
-    reg [1:0] state = IDLE;
-    reg data_ready_notif; //Is set to 1 for a single clock cycle after all the data is received
+    reg [1:0] rec_fsm = IDLE;
+    reg data_ready_notif; //Set to 1 for a single clock cycle after all the data is received
 
     wire bit_clk_div_cntr_threshold_hit = (bit_clk_div_cntr == BIT_CLKDIVTHRESHOLD);
     wire sample_clk_div_cntr_threshold_hit = (sample_clk_div_cntr == SAMPLE_CLKDIVTHRESHOLD);
 
     always_ff @(posedge i_clk) begin
         if(i_sync_rst) begin
-            state <= IDLE;
+            rec_fsm <= IDLE;
             bit_clk_div_cntr <= 0;
             sample_clk_div_cntr <= 0;
             data_reg_ptr <= 0;
             bit_sample_cntr <= 0;
             data_ready_notif <= 0;
         end else if(i_clk_en) begin
-            case(state)
+            case(rec_fsm)
                 IDLE: begin
-                    if(rx_negedge) state <= START_BIT;
+                    if(!rx_buffer) rec_fsm <= START_BIT;
                     bit_clk_div_cntr <= 0;
                     sample_clk_div_cntr <= 0;
                     data_reg_ptr <= 0;
@@ -103,8 +101,10 @@ module uart_receiver #(
                         if(bit_sample_cntr != SAMPLES-1) bit_sample_cntr <= bit_sample_cntr + 1;
                     end
                     if(bit_clk_div_cntr_threshold_hit) begin
-                        if(bit_sample_cntr < (SAMPLES/2)) state <= RECEIVING; //It's actually a start bit
-                        else state <= IDLE; //False alarm: it was just a signal glitch
+                        if(bit_sample_cntr < (SAMPLES/2)) begin
+                            rec_fsm <= RECEIVING; //It's actually a start bit
+                            bit_clk_div_cntr <= 0;
+                        end else rec_fsm <= IDLE; //False alarm: it was just a signal glitch
                     end
                     end
                 RECEIVING: begin
@@ -125,7 +125,7 @@ module uart_receiver #(
                         else data_reg[data_reg_ptr] <= 1'b1;
                         data_reg_ptr <= data_reg_ptr + 1;
                         if(data_reg_ptr == 3'h7) begin
-                            state <= COOLDOWN;
+                            rec_fsm <= COOLDOWN;
                             data_ready_notif <= 1;
                         end
                     end
@@ -133,64 +133,15 @@ module uart_receiver #(
                 COOLDOWN: begin
                     data_ready_notif <= 0;
                     bit_clk_div_cntr <= bit_clk_div_cntr_threshold_hit ? 0 : (bit_clk_div_cntr + 1);
-                    if(bit_clk_div_cntr == BIT_CLKDIVTHRESHOLD/2) state <= IDLE;
+                    if(bit_clk_div_cntr == BIT_CLKDIVTHRESHOLD/2) rec_fsm <= IDLE;
                 end
                 default: /* */;
             endcase
         end
     end
 
-    //FIFO logic
-
-    reg [BADDRWIDTH-1:0] fifo_head_ptr;
-    reg [BADDRWIDTH-1:0] fifo_tail_ptr;
-    reg [7:0]            fifo_buffer;
-
-    //If size > 512 bytes, use BRAMs.
-    generate
-        if(BADDRWIDTH < 9) begin
-            (*ramstyle = "logic"*)
-            reg [7:0] fifo [2**BADDRWIDTH-1:0];
-            always_ff @(posedge i_clk) begin
-                if(i_clk_en) begin
-                    fifo_buffer <= fifo[fifo_head_ptr];
-                    if(data_ready_notif) begin
-                        fifo[fifo_tail_ptr] <= data_reg;
-                    end
-                end
-            end
-        end else begin
-            (*ramstyle = "m9k"*)
-            reg [7:0] fifo [2**BADDRWIDTH-1:0];
-            always_ff @(posedge i_clk) begin
-                if(i_clk_en) begin
-                    fifo_buffer <= fifo[fifo_head_ptr];
-                    if(data_ready_notif) begin
-                        fifo[fifo_tail_ptr] <= data_reg;
-                    end
-                end
-            end
-        end
-    endgenerate
-
-    always_ff @(posedge i_clk) begin
-        if(i_sync_rst) begin
-            fifo_head_ptr <= 0;
-        end else if(i_clk_en && i_read_req && (fifo_head_ptr != fifo_tail_ptr)) begin
-            fifo_head_ptr <= fifo_head_ptr + 1;
-        end
-    end
-
-    always_ff @(posedge i_clk) begin
-        if(i_sync_rst) begin
-            fifo_tail_ptr <= 0;
-        end else if(i_clk_en && data_ready_notif) begin
-            fifo_tail_ptr <= fifo_tail_ptr + 1;
-        end
-    end
-    
-    assign o_data_available = (fifo_head_ptr != fifo_tail_ptr);
-    assign o_data = fifo_buffer;
+    assign o_data = data_reg;
+    assign o_data_rdy_notif = data_ready_notif;
 
     //TODO: Make example timing diagram
 

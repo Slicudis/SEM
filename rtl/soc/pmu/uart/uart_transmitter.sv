@@ -37,7 +37,7 @@ module uart_transmitter #(
     reg [CLKDIVWIDTH-1:0] clk_div_cntr;
     reg                   trans_fsm = IDLE;
     reg [9:0]             shift_reg; //{stop bit, data, start bit}
-    reg                   output_buffer = 1'b1;
+    reg                   tx_buffer = 1'b1;
 
     //TX state machine
     always_ff @(posedge i_clk) begin
@@ -70,14 +70,14 @@ module uart_transmitter #(
     //TX buffer
     always_ff @(posedge i_clk) begin
         if(i_sync_rst) begin
-            output_buffer <= 1'b1;
+            tx_buffer <= 1'b1;
         end else if(i_clk_en) begin
-            output_buffer <= (trans_fsm == IDLE) || shift_reg[0];
+            tx_buffer <= (trans_fsm == IDLE) || shift_reg[0];
         end
     end
 
     //TX pin assignments
     assign o_send_busy = (trans_fsm == SENDING);
-    assign o_uart_tx = output_buffer;
+    assign o_uart_tx = tx_buffer;
 
 endmodule : uart_transmitter

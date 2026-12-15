@@ -1,0 +1,1 @@
+WSL command to fix textbench: sed -i 's/\r$//' script/simulate.sh

@@ -14,8 +14,6 @@ module vdc_fsm (
     output wire [4:0] o_vdc_fsm_val
 );
 
-    vdc_ctrl_t ctrl;
-
     reg [4:0] vdc_fsm;
     always_ff @(posedge i_clk) begin
         if(i_sync_rst) begin
@@ -25,6 +23,7 @@ module vdc_fsm (
         end
     end
 
+    vdc_ctrl_t ctrl;
     logic [4:0] vdc_fsm_next;
     always_comb begin
         vdc_fsm_next = vdc_fsm;

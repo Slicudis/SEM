@@ -2,9 +2,9 @@ module controller_driver #(
     parameter UART_BAUDRATE = 9600,
     parameter CLOCK_FREQ = 100000000
 )(
-    input  wire i_clk,
-    input  wire i_clk_en,
-    input  wire i_sync_rst,
+    input  wire       i_clk,
+    input  wire       i_clk_en,
+    input  wire       i_sync_rst,
     
     //User PMU interface
     input  wire       i_controller_type,
@@ -16,16 +16,15 @@ module controller_driver #(
     output wire [7:0] o_raw_byte,
     
     //UART interface
-    input  wire i_uart_rx
+    input  wire       i_uart_rx
 );
 
     wire rec_data_rdy_notif;
     wire [7:0] rec_data;
 
-    uart_receiver_nofifo #(
+    uart_receiver #(
         .CLK_FREQ   (CLOCK_FREQ),
         .BAUD_RATE  (UART_BAUDRATE),
-        .BADDRWIDTH (2),
         .SAMPLE_EXP (2)
     ) uart_receiver_instance (
         .i_clk            (i_clk),
@@ -50,6 +49,8 @@ module controller_driver #(
     localparam ARSTTIMERWIDTH = $bits(ARSTTIMERTHRESHOLD);
     localparam ARSTTIMERTHRESHOLD = ((CLOCK_FREQ/UART_BAUDRATE)*10*34*34*2)-1;
     
+    //I forgot why I had chosen this threshold, but it works. DO NOT TOUCH.
+
     reg [ARSTTIMERWIDTH-1:0] auto_rst_timer;
     wire auto_rst_timer_thit = auto_rst_timer == ARSTTIMERWIDTH'(ARSTTIMERTHRESHOLD);
     

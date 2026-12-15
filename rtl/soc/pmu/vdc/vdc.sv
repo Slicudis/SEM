@@ -109,15 +109,14 @@ module vdc (
         .i_char_display_vals          (char_display_vals),
         .i_num_display_vals           (num_display_vals),
         .i_vdc_fsm_val                (vdc_fsm_val),
-        .o_misc_buffer_push_available (misc_buffer_push_available),
         .o_vram_buffer_push_available (vram_buffer_push_available),
+        .o_misc_buffer_push_available (misc_buffer_push_available),
         .o_frame_lock                 (frame_lock),
         .o_uart_send_req              (o_uart_send_req),
         .o_uart_send_data             (o_uart_send_data)
     );
 
     assign o_busy = vdc_fsm_val != IDLE;
-
     assign o_pixel_data = vram_buffer_buffer;
 
 endmodule : vdc

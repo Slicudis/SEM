@@ -1,4 +1,4 @@
-module uart_receiver_nofifo #(
+module uart_receiver_withfifo #(
     parameter CLK_FREQ = 100000000, //Internal clock frequency
     parameter BAUD_RATE = 9600, //UART target baud rate
     parameter BADDRWIDTH = 6, //Receiver FIFO size exponent
@@ -8,8 +8,9 @@ module uart_receiver_nofifo #(
     input  wire       i_clk_en,
     input  wire       i_sync_rst,
 
-    output wire       o_data_rdy_notif,
+    output wire       o_data_available,
     output wire [7:0] o_data,
+    input  wire       i_read_req,
 
     input  wire       i_uart_rx
 );
@@ -102,10 +103,8 @@ module uart_receiver_nofifo #(
                         if(bit_sample_cntr != SAMPLES-1) bit_sample_cntr <= bit_sample_cntr + 1;
                     end
                     if(bit_clk_div_cntr_threshold_hit) begin
-                        if(bit_sample_cntr < (SAMPLES/2)) begin
-                            state <= RECEIVING; //It's actually a start bit
-                            bit_clk_div_cntr <= 0;
-                        end else state <= IDLE; //False alarm: it was just a signal glitch
+                        if(bit_sample_cntr < (SAMPLES/2)) state <= RECEIVING; //It's actually a start bit
+                        else state <= IDLE; //False alarm: it was just a signal glitch
                     end
                     end
                 RECEIVING: begin
@@ -141,9 +140,58 @@ module uart_receiver_nofifo #(
         end
     end
 
-    assign o_data = data_reg;
-    assign o_data_rdy_notif = data_ready_notif;
+    //FIFO logic
+
+    reg [BADDRWIDTH-1:0] fifo_head_ptr;
+    reg [BADDRWIDTH-1:0] fifo_tail_ptr;
+    reg [7:0]            fifo_buffer;
+
+    //If size > 512 bytes, use BRAMs.
+    generate
+        if(BADDRWIDTH < 9) begin
+            (*ramstyle = "logic"*)
+            reg [7:0] fifo [2**BADDRWIDTH-1:0];
+            always_ff @(posedge i_clk) begin
+                if(i_clk_en) begin
+                    fifo_buffer <= fifo[fifo_head_ptr];
+                    if(data_ready_notif) begin
+                        fifo[fifo_tail_ptr] <= data_reg;
+                    end
+                end
+            end
+        end else begin
+            (*ramstyle = "m9k"*)
+            reg [7:0] fifo [2**BADDRWIDTH-1:0];
+            always_ff @(posedge i_clk) begin
+                if(i_clk_en) begin
+                    fifo_buffer <= fifo[fifo_head_ptr];
+                    if(data_ready_notif) begin
+                        fifo[fifo_tail_ptr] <= data_reg;
+                    end
+                end
+            end
+        end
+    endgenerate
+
+    always_ff @(posedge i_clk) begin
+        if(i_sync_rst) begin
+            fifo_head_ptr <= 0;
+        end else if(i_clk_en && i_read_req && (fifo_head_ptr != fifo_tail_ptr)) begin
+            fifo_head_ptr <= fifo_head_ptr + 1;
+        end
+    end
+
+    always_ff @(posedge i_clk) begin
+        if(i_sync_rst) begin
+            fifo_tail_ptr <= 0;
+        end else if(i_clk_en && data_ready_notif) begin
+            fifo_tail_ptr <= fifo_tail_ptr + 1;
+        end
+    end
+    
+    assign o_data_available = (fifo_head_ptr != fifo_tail_ptr);
+    assign o_data = fifo_buffer;
 
     //TODO: Make example timing diagram
 
-endmodule : uart_receiver_nofifo
+endmodule : uart_receiver_withfifo
