@@ -23,7 +23,7 @@ module video_printer (
 
     always_ff @(posedge i_clk) begin
         if(i_sync_rst) begin
-            6 <= 0;
+            printer_x_ptr <= 0;
             printer_y_ptr <= 32;
         end else if(i_clk_en) begin
             if(!i_uart_busy) begin

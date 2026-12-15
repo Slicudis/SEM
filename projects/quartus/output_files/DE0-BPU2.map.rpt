@@ -1,5 +1,5 @@
 Analysis & Synthesis report for DE0-BPU2
-Fri Nov 13 12:17:57 2026
+Tue Dec 15 00:39:25 2026
 Quartus Prime Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
 
 
@@ -79,7 +79,7 @@ https://fpgasoftware.intel.com/eula.
 +----------------------------------------------------------------------------------+
 ; Analysis & Synthesis Summary                                                     ;
 +------------------------------------+---------------------------------------------+
-; Analysis & Synthesis Status        ; Successful - Fri Nov 13 12:17:57 2026       ;
+; Analysis & Synthesis Status        ; Successful - Tue Dec 15 00:39:24 2026       ;
 ; Quartus Prime Version              ; 21.1.0 Build 842 10/21/2021 SJ Lite Edition ;
 ; Revision Name                      ; DE0-BPU2                                    ;
 ; Top-level Entity Name              ; toplevel                                    ;
@@ -1863,7 +1863,7 @@ Note: In order to hide this table in the UI and the text report file, please set
 +----------------+--------------+
 ; Partition Name ; Elapsed Time ;
 +----------------+--------------+
-; Top            ; 00:00:41     ;
+; Top            ; 00:00:37     ;
 +----------------+--------------+
 
 
@@ -1873,13 +1873,13 @@ Note: In order to hide this table in the UI and the text report file, please set
 Info: *******************************************************************
 Info: Running Quartus Prime Analysis & Synthesis
     Info: Version 21.1.0 Build 842 10/21/2021 SJ Lite Edition
-    Info: Processing started: Fri Nov 13 12:16:48 2026
+    Info: Processing started: Tue Dec 15 00:38:23 2026
 Info: Command: quartus_map --read_settings_files=on --write_settings_files=off DE0-BPU2 -c DE0-BPU2
 Info (16303): Aggressive Power optimization mode selected -- dynamic power will be prioritized at the potential cost of reduced timing performance and increased compilation time
 Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
 Info (20030): Parallel compilation is enabled and will use 12 of the 12 processors detected
 Info (12021): Found 1 design units, including 1 entities, in source file /programacion/projects/hardware/de0-bpu2/rtl/toplevel.sv
-    Info (12023): Found entity 1: toplevel File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/toplevel.sv Line: 1
+    Info (12023): Found entity 1: toplevel File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/toplevel.sv Line: 2
 Info (12021): Found 1 design units, including 1 entities, in source file /programacion/projects/hardware/de0-bpu2/rtl/soc/pmu/vdc/video_printer.sv
     Info (12023): Found entity 1: video_printer File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/vdc/video_printer.sv Line: 1
 Info (12021): Found 1 design units, including 1 entities, in source file /programacion/projects/hardware/de0-bpu2/rtl/soc/pmu/vdc/vdc_fsm.sv
@@ -1932,7 +1932,7 @@ Info (12021): Found 1 design units, including 1 entities, in source file pll80mh
 Info (12021): Found 1 design units, including 1 entities, in source file pll1228khz.v
     Info (12023): Found entity 1: pll1228khz File: E:/Programacion/Projects/Hardware/DE0-BPU2/projects/quartus/pll1228khz.v Line: 40
 Info (12127): Elaborating entity "toplevel" for the top level hierarchy
-Info (12128): Elaborating entity "pll1228khz" for hierarchy "pll1228khz:pll1228khz" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/toplevel.sv Line: 26
+Info (12128): Elaborating entity "pll1228khz" for hierarchy "pll1228khz:pll1228khz" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/toplevel.sv Line: 27
 Info (12128): Elaborating entity "altpll" for hierarchy "pll1228khz:pll1228khz|altpll:altpll_component" File: E:/Programacion/Projects/Hardware/DE0-BPU2/projects/quartus/pll1228khz.v Line: 95
 Info (12130): Elaborated megafunction instantiation "pll1228khz:pll1228khz|altpll:altpll_component" File: E:/Programacion/Projects/Hardware/DE0-BPU2/projects/quartus/pll1228khz.v Line: 95
 Info (12133): Instantiated megafunction "pll1228khz:pll1228khz|altpll:altpll_component" with the following parameter: File: E:/Programacion/Projects/Hardware/DE0-BPU2/projects/quartus/pll1228khz.v Line: 95
@@ -1994,7 +1994,7 @@ Info (12133): Instantiated megafunction "pll1228khz:pll1228khz|altpll:altpll_com
 Info (12021): Found 1 design units, including 1 entities, in source file db/pll1228khz_altpll.v
     Info (12023): Found entity 1: pll1228khz_altpll File: E:/Programacion/Projects/Hardware/DE0-BPU2/projects/quartus/db/pll1228khz_altpll.v Line: 30
 Info (12128): Elaborating entity "pll1228khz_altpll" for hierarchy "pll1228khz:pll1228khz|altpll:altpll_component|pll1228khz_altpll:auto_generated" File: c:/intelfpga_lite/21.1/quartus/libraries/megafunctions/altpll.tdf Line: 898
-Info (12128): Elaborating entity "soc" for hierarchy "soc:soc_instance" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/toplevel.sv Line: 50
+Info (12128): Elaborating entity "soc" for hierarchy "soc:soc_instance" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/toplevel.sv Line: 51
 Info (12128): Elaborating entity "pmu" for hierarchy "soc:soc_instance|pmu:pmu" File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/soc.sv Line: 41
 Warning (10036): Verilog HDL or VHDL warning at pmu.sv(155): object "debug_illegal_req" assigned a value but never read File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/pmu.sv Line: 155
 Warning (10230): Verilog HDL assignment warning at pmu.sv(65): truncated value with size 32 to match size of target (9) File: E:/Programacion/Projects/Hardware/DE0-BPU2/rtl/soc/pmu/pmu.sv Line: 65
@@ -2321,9 +2321,9 @@ Info (21057): Implemented 6407 device resources after synthesis - the final reso
     Info (21064): Implemented 128 RAM segments
     Info (21065): Implemented 1 PLLs
 Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 49 warnings
-    Info: Peak virtual memory: 4938 megabytes
-    Info: Processing ended: Fri Nov 13 12:17:57 2026
-    Info: Elapsed time: 00:01:09
-    Info: Total CPU time (on all processors): 00:01:21
+    Info: Peak virtual memory: 4924 megabytes
+    Info: Processing ended: Tue Dec 15 00:39:25 2026
+    Info: Elapsed time: 00:01:02
+    Info: Total CPU time (on all processors): 00:01:16
 
 
