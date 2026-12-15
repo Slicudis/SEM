@@ -1,7 +1,7 @@
 
 # The Sonar Entertainment Machine
 The Sonar Entertainment Machine (SEM) is a SystemVerilog implementation of Mattbatwing's BatPU2 Computer
-used for his series "Let's make a Redstone Computer!", but adapted for FPGAs and ASICs instead of redstone. This was challenging to achieve since the rules of redstone logic are very different to the rules of real-life logic. \
+used for his series "Let's make a Redstone Computer!", but adapted for FPGAs and ASICs instead of redstone. This was challenging to achieve since the rules of redstone logic are very different to the rules of real-life logic. 
 
 ## Original vs SEM: CPU Circuitry
 Original: \
